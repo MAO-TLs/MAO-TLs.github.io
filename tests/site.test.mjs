@@ -174,8 +174,16 @@ test("homepage is a chronological release grid with stable project routing", asy
 test("release facts use the same labels and stay attached to their action", async () => {
   const [home, css] = await Promise.all([read("public/index.html"), read("public/styles.css")]);
   const cards = [...home.matchAll(/<article class="release-card\b[\s\S]*?<\/article>/g)];
-  assert.equal(cards.length, 11);
+  assert.equal(cards.length, 12);
   for (const [card] of cards) {
+    if (card.includes('release-card-kagetsu-tohya')) {
+      assert.match(card, /English translation · v1\.0\.0<\/p>/);
+      assert.deepEqual([...card.matchAll(/<dt>(.*?)<\/dt>/g)].map(m => m[1]), ['Includes', 'Online script', 'Runs on']);
+      assert.match(card, /src="\/kagetsu-box-art\.webp"/);
+      assert.match(card, /23,087 Japanese\/English passages/);
+      assert.match(card, /href="\/kagetsu-tohya\/"/);
+      continue;
+    }
     if (card.includes('release-card-mahoyo')) {
       assert.deepEqual([...card.matchAll(/<dt>(.*?)<\/dt>/g)].map(m => m[1]), ['Includes', 'Online script', 'Runs on']);
       assert.match(card, /24,143 Japanese\/English passages/);
