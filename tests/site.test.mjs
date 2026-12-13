@@ -174,7 +174,9 @@ test("homepage is a chronological release grid with stable project routing", asy
 test("release facts use the same labels and stay attached to their action", async () => {
   const [home, css] = await Promise.all([read("public/index.html"), read("public/styles.css")]);
   const cards = [...home.matchAll(/<article class="release-card\b[\s\S]*?<\/article>/g)];
-  assert.equal(cards.length, 12);
+  assert.equal(cards.length, 13);
+  assert.deepEqual(cards.slice(0, 4).map(([html]) => html.match(/release-card-([a-z-]+)/)[1]),
+    ['toki', 'sakura', 'kagetsu-tohya', 'mahoyo']);
   for (const [card] of cards) {
     if (card.includes('release-card-kagetsu-tohya')) {
       assert.match(card, /English translation · v1\.0\.0<\/p>/);
@@ -189,6 +191,15 @@ test("release facts use the same labels and stay attached to their action", asyn
       assert.match(card, /24,143 Japanese\/English passages/);
       assert.match(card, /href="\/mahoyo\/"/);
       assert.match(card, /data-release-repo="mahoyo">English translation · v1\.0\.2/);
+      continue;
+    }
+    if (card.includes('release-card-toki')) {
+      assert.deepEqual([...card.matchAll(/<dt>(.*?)<\/dt>/g)].map(m=>m[1]), ['Includes', 'Online script', 'Runs on']);
+      assert.match(card,/48,658 Japanese\/English lines/);
+      assert.match(card,/Standard edition/);
+      assert.match(card,/href="\/sakura-no-toki\/"/);
+      assert.match(card,/sakura-no-toki-box-art\.png/);
+      assert.match(card,/v1\.0\.0/);
       continue;
     }
     if (card.includes('release-card-sakura')) {
