@@ -199,7 +199,7 @@ test("release facts use the same labels and stay attached to their action", asyn
       assert.match(card,/Standard edition/);
       assert.match(card,/href="\/sakura-no-toki\/"/);
       assert.match(card,/sakura-no-toki-box-art\.png/);
-      assert.match(card,/v1\.0\.0/);
+      assert.match(card,/v1\.0\.1/);
       continue;
     }
     if (card.includes('release-card-sakura')) {
