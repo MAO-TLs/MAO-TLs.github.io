@@ -3,3 +3,7 @@
 .nav.shell .wordmark, .masthead .brand { max-width: none; white-space: nowrap; flex-shrink: 0; }
 .nav.shell .nav-links, .masthead nav { flex-wrap: wrap; }
 .nav.shell .nav-links a, .masthead nav a { white-space: nowrap; }
+
+/* Count the full-width catalog divider inside the bar, like the game nav borders. */
+header.catalog-header { border-bottom: 0; box-shadow: inset 0 -1px #ffffff22; }
+.catalog-header .nav.shell { border-bottom: 1px solid transparent; }
