@@ -13,118 +13,91 @@ test("homepage footer identifies the current and former 4chan tripcodes", async 
 test("release labels refresh safely and preserve fallback versions", async () => {
   const script = await read("public/release-versions.js");
   async function run(release, cached = null, fail = false) {
-    const label = {dataset:{releaseRepo:"fate-stay-night"},textContent:"English translation · v1.2.1"};
+    const label = {dataset:{releaseRepo:"fate-stay-night"},textContent:"v1.2.1"};
+    const featured = {...label};
     let calls = 0;
     vm.runInNewContext(script, {
-      document:{querySelectorAll:()=>[label]},
+      document:{querySelectorAll:()=>[label,featured]},
       localStorage:{getItem:()=>JSON.stringify(cached),setItem:()=>{}},
       AbortSignal, Date,
       fetch:async url=>{calls++; assert.equal(url,"https://api.github.com/repos/MAO-TLs/fate-stay-night/releases/latest"); if(fail)throw Error(); return {ok:true,json:async()=>release};},
     });
     await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(featured.textContent, label.textContent);
     return {text:label.textContent,calls};
   }
-  assert.equal((await run({tag_name:"v1.1.2"})).text,"English translation · v1.2.1");
-  assert.equal((await run({tag_name:"fate-stay-night-v1.2.3"})).text,"English translation · v1.2.3");
-  assert.equal((await run({tag_name:"other-v1.2.3"})).text,"English translation · v1.2.1");
+  assert.equal((await run({tag_name:"v1.1.2"})).text,"v1.2.1");
+  assert.equal((await run({tag_name:"fate-stay-night-v1.2.3"})).text,"v1.2.3");
+  assert.equal((await run({tag_name:"other-v1.2.3"})).text,"v1.2.1");
   for(const release of [{tag_name:"v1.0.0"},{tag_name:"v2.0.0",prerelease:true},{tag_name:"v2.0.0",draft:true},{tag_name:"<script>"}])
-    assert.equal((await run(release)).text,"English translation · v1.2.1");
-  assert.equal((await run(null,null,true)).text,"English translation · v1.2.1");
+    assert.equal((await run(release)).text,"v1.2.1");
+  assert.equal((await run(null,null,true)).text,"v1.2.1");
   assert.equal((await run(null,{tag:"v1.2.1",at:Date.now()})).calls,1);
-  assert.equal((await run({tag_name:"v1.2.2"},{tag:"v1.2.1",at:Date.now()})).text,"English translation · v1.2.2");
+  assert.equal((await run({tag_name:"v1.2.2"},{tag:"v1.2.1",at:Date.now()})).text,"v1.2.2");
   assert.equal((await run({tag_name:"v1.2.1"},{tag:"v1.0.0",at:Date.now()})).calls,1);
 });
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("homepage introduction uses the simplified patch and script copy", async () => {
-  const html = await read("public/index.html");
-  const intro = html.match(/<p class="hero-dek">([\s\S]*?)<\/p>/)?.[1];
-  assert.equal(intro?.replace(/\s+/g, " ").trim(), "Download our patches or read the complete Japanese and English scripts online.");
-});
-
-test("release fallback keeps portrait covers at thumbnail size", async () => {
-  const css = await read("public/release-bars.css");
-  assert.match(css, /\.release-catalog\.is-stacked \.release-card \{ grid-template-columns:clamp\(90px,26vw,140px\) minmax\(0,1fr\)/);
-  assert.match(css, /\.release-catalog\.is-stacked \.bar-title \{ grid-column:2; grid-row:1/);
-  assert.match(css, /\.release-catalog\.is-stacked \.release-description \{ grid-column:1 \/ -1/);
-  assert.doesNotMatch(css, /\.release-catalog\.is-stacked \.release-card \{ grid-template-columns:1fr/);
-});
-
-test("homepage is a chronological release grid with stable project routing", async () => {
-  const [home, css] = await Promise.all([
-    read("public/index.html"),
-    read("public/styles.css"),
-  ]);
-
+test("latest release is above the alphabetical shelf without prototype controls", async () => {
+  const home = await read("public/index.html");
   assert.match(home, /<title>MAO Translations — Releases<\/title>/);
-  assert.match(
-    home,
-    /We translate Japanese visual novels into English\./,
-  );
-  assert.match(home, /<h2 id="releases-title">Releases<\/h2>/);
-  assert.match(home, /CROSS†CHANNEL/);
-  assert.match(home, /data-release-repo="cross-channel">English translation · v2\.1\.1/);
-  assert.match(home, /href="\/cross-channel\/"/);
-  assert.doesNotMatch(home, /<dt>Version<\/dt>/);
-  assert.match(home, /<dt>Includes<\/dt>\s*<dd>Main game \+ <em>FINAL COMPLETE<\/em> content<\/dd>/);
-  assert.match(home, /<dt>Online script<\/dt>\s*<dd>54,316 Japanese\/English lines<\/dd>/);
-  assert.doesNotMatch(home, /<dt>(?:Status|Script coverage)<\/dt>/);
-  assert.match(home, /Downloads and instructions/);
-  assert.match(home, /class="release-link" href="\/cross-channel\/"/);
-  assert.doesNotMatch(home, /release-picker|Choose a release/);
-  assert.match(home, /George Henry Shaft’s translation/);
-  assert.doesNotMatch(home, /MAO English v1\.0\.0|Downloads, script, and audits/);
-  assert.match(home, /BLACK SHEEP TOWN/);
-  assert.match(home, /English translation · v1\.3\.0[\s\S]*?BLACK SHEEP TOWN/);
-  assert.match(home, /href="\/black-sheep-town\/"/);
-  assert.match(home, /29,753 Japanese\/English passages/);
-  assert.match(home, /<dt>Includes<\/dt>\s*<dd>Full game<\/dd>/);
-  assert.match(home, /verified Steam Windows\/Wine installer/);
-  assert.doesNotMatch(home, /dual-version|Steam\/retail|Japanese\/English rows/);
-  assert.match(home, /WHITE ALBUM 2/);
-  assert.match(home, /English translation · v2\.1\.0/);
-  assert.match(home, /href="\/white-album-2\/"/);
-  assert.match(home, /77,198 Japanese\/English lines/);
-  assert.match(home, /Downloads and instructions/);
-  assert.match(home, /<h3>TSUKIHIME<\/h3>/);
-  assert.match(home, /English translation · v2\.0\.0[\s\S]*?<h3>TSUKIHIME<\/h3>/);
-  assert.equal(
-    (home.match(/English translation · v2\.0\.0<\/p>\s*<h3>TSUKIHIME<\/h3>/g) ?? []).length,
-    1,
-    "homepage should show v2.0.0 for Tsukihime",
-  );
-  assert.match(home, /href="\/tsukihime\/"/);
-  assert.match(home, /14,620 Japanese\/English passages/);
-  assert.match(home, /Play online and read script/);
-  assert.match(home, /class="release-catalog"/);
-  assert.match(css, /\.release-catalog\s*\{[^}]*grid-template-columns:\s*repeat\(2,/s);
-  assert.ok(home.indexOf("<h3>CROSS†CHANNEL</h3>") < home.indexOf("BLACK SHEEP TOWN"));
-  assert.ok(home.indexOf("BLACK SHEEP TOWN") < home.indexOf("<h3>TSUKIHIME</h3>"));
-  assert.ok(home.indexOf("WHITE ALBUM 2") < home.indexOf("<h3>CROSS†CHANNEL</h3>"));
-  assert.match(home, /href="\/mission\/">Our mission<\/a>/);
-  assert.doesNotMatch(home, /id="mission"|The aircraft are already in the air\./);
-  assert.doesNotMatch(home, /class="release-state"/);
-  assert.doesNotMatch(home, /class="brand footer-brand"/);
-  assert.match(home, /class="shell footer-note"/);
-  assert.doesNotMatch(home, /<footer>[\s\S]*GitHub/i);
-  assert.doesNotMatch(home, /brand-mark|release-index/i);
-  assert.doesNotMatch(
-    home,
-    /catalogue|Published work|translation as a complete release/i,
-  );
-  assert.doesNotMatch(home, /releases\/download/i);
-  assert.match(home, /class="release-link" href="\/fate-stay-night\/">\s*Downloads and instructions\s*<span aria-hidden="true">→<\/span>\s*<\/a>/);
-  assert.ok(home.indexOf('release-card-fate') < home.indexOf('WHITE ALBUM 2'));
-  assert.match(home, /release-card-fate[\s\S]*?English translation · v1\.3\.2[\s\S]*?<h3>FATE\/STAY NIGHT<\/h3>/);
-  assert.match(home, /src="\/release-versions.js" defer/);
-  for (const repo of ["saihate-no-ima","fate-stay-night","white-album-2","cross-channel","black-sheep-town"]) assert.ok(home.includes(`data-release-repo="${repo}"`));
-  assert.match(home, /<dt>Runs on<\/dt><dd>Windows · Ultimate Edition<\/dd>/);
-  assert.match(home, /<section class="testimonials" aria-label="Independent assessments">/);
-  assert.match(
-    home,
-    /MAO Translations introduced the first full-scale agentic visual novel\s*translation workflow in the summer of 2026\. We apply it in both\s*directions: to bring works from the untranslated backlog into English,\s*and to audit and replace inherited translations that do not survive\s*comparison against the Japanese\./,
-  );
+  assert.doesNotMatch(home, /noindex|data-intro|Statement preview|Spotlight|>Script<|>Index<|>Newest<|release-layout\.js|release-bars\.css/);
+  const banner = home.split('id="releases"')[0];
+  assert.match(banner, /Latest release .*data-release-repo="fate-hollow-ataraxia">v1\.0\.0/);
+  assert.match(banner, /href="\/fate-hollow-ataraxia\/">FATE\/HOLLOW ATARAXIA/);
+  assert.match(banner, /href="\/fate-hollow-ataraxia\/">Downloads &amp; instructions/);
+  assert.match(home, /src="\/release-versions\.js\?v=shelf" defer/);
+  assert.match(home, /src="\/shelf\.js" defer/);
+  assert.match(home, /type="search" placeholder="Find a title" aria-label="Find a title"/);
+  assert.match(home, /Releases A–Z <span id="count" aria-live="polite">14/);
+  const css = await read("public/shelf.css");
+  assert.match(css, /url\("\/fuyuki\.webp"\)/);
+  assert.match(css, /grid-template-columns:repeat\(7,/);
+  assert.match(css, /@media\(max-width:550px\)[\s\S]*grid-template-columns:repeat\(2,/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(css, /\.skip-link:focus/);
+  assert.equal((await readFile(new URL("../public/fuyuki.webp", import.meta.url))).toString("ascii",8,12), "WEBP");
+});
+
+test("all releases have a single static project link, cover, edition and fallback version", async () => {
+  const home = await read("public/index.html");
+  const expected = [
+    ["albatross-koukairoku","ALBATROSS KOUKAIROKU","v1.0.3","/albatross-box-art.png","English patch"],
+    ["black-sheep-town","BLACK SHEEP TOWN","v1.3.0","/bst-cover.png","English patch"],
+    ["cross-channel","CROSS†CHANNEL","v2.1.1","/cross-channel-cover.png","English patch"],
+    ["fate-hollow-ataraxia","FATE/HOLLOW ATARAXIA","v1.0.0","/fate-hollow-ataraxia-cover.png","English patch"],
+    ["fate-stay-night","FATE/STAY NIGHT","v1.3.2","/fate-stay-night-cover.png","English patch"],
+    ["kagetsu-tohya","KAGETSU TOHYA","v1.0.0","/kagetsu-box-art.webp","Browser edition"],
+    ["mahoyo","MAHOUTSUKAI NO YORU","v1.0.2","/mahoyo-box-art.png","English patch"],
+    ["oretsuba","ORETACHI NI TSUBASA WA NAI","v1.3.5","/oretsuba-box-art.png","English patch"],
+    ["saihate-no-ima","SAIHATE NO IMA","v1.1.12","/saihate-box-art.png","English patch"],
+    ["sakura-no-toki","SAKURA NO TOKI","v1.0.1","/sakura-no-toki-box-art.png","English patch"],
+    ["sakura-no-uta","SAKURA NO UTA","v1.2.1","/sakura-no-uta-box-art.webp","English patch"],
+    ["tsukihime","TSUKIHIME","v2.0.0","/tsukihime-cover.png","Browser edition"],
+    ["umineko","UMINEKO NO NAKU KORO NI","v1.0.1","/umineko-box-art.png","English patch"],
+    ["white-album-2","WHITE ALBUM 2","v2.1.0","/white-album-2-cover.png","English patch"],
+  ];
+  const tiles = home.match(/<a class="tile"[^>]*>[\s\S]*?<\/a>/g);
+  assert.equal(tiles.length, expected.length);
+  for (const [i, [slug, title, version, cover, edition]] of expected.entries()) {
+    const tile = tiles[i];
+    assert.ok(tile.includes('href="/' + slug + '/"'));
+    assert.ok(tile.includes('<img src="' + cover + '" alt="">'));
+    assert.ok(tile.includes('<h2>' + title + '</h2>'));
+    assert.ok(tile.replace(/<[^>]+>/g, "").includes(edition + " · " + version));
+    if (edition === "English patch") assert.ok(tile.includes('data-release-repo="' + slug + '"'));
+    else assert.doesNotMatch(tile, /data-release-repo/);
+    assert.ok((await readFile(new URL("../public" + cover, import.meta.url))).length > 0);
+  }
+});
+
+test("centered introduction precedes the collapsed Testimonials and retains attribution", async () => {
+  const home = await read("public/index.html");
+  const css = await read("public/shelf.css");
+  assert.match(home, /class="shelf"[\s\S]*class="testimonial-intro"[\s\S]*<details class="wrap">\s*<summary id="testimonial-label">Testimonials<\/summary>[\s\S]*<\/details>[\s\S]*<footer>/);
+  assert.match(css, /\.testimonial-intro\{[^}]*text-align:center/);
+  assert.match(home.replace(/<\/?span[^>]*>/g, ""), /MAO Translations introduced the first full-scale agentic visual novel translation workflow in the summer of 2026\. We apply it in both directions: to bring works from the untranslated backlog into English, and to audit and replace inherited translations that do not survive comparison against the Japanese\./);
   assert.equal((home.match(/<figure class="testimonial">/g) ?? []).length, 12);
   assert.match(home, /Well, it looks kino\./);
   assert.match(home, /https:\/\/boards\.4chan\.org\/vg\/thread\/582129626#p582178381/);
@@ -155,131 +128,7 @@ test("homepage is a chronological release grid with stable project routing", asy
   assert.match(home, /<strong>gambs<\/strong>/);
   assert.match(home, /r\/visualnovels head moderator,\s*JLPT N1 \+ Kanken 2/);
   assert.match(home, /on MAO’s English translation of\s*<em>WHITE ALBUM 2<\/em>/);
-  assert.ok(home.indexOf('class="testimonials"') > home.indexOf('class="release-catalog"'));
-  assert.ok(home.indexOf('class="testimonials"') < home.indexOf("<footer>"));
   assert.match(home, /The original works and all associated trademarks\s*belong to their respective owners\./);
-  assert.match(css, /\.testimonial-grid\s*\{[^}]*grid-template-columns: repeat\(3,/s);
-  assert.match(css, /\.testimonial-grid:has\(> \.testimonial:last-child:nth-child\(odd\)\)::after\s*\{[^}]*content: "";[^}]*border-left: 1px solid var\(--line\);/s);
-  assert.match(css, /\.testimonial-grid:has\(> \.testimonial:last-child:nth-child\(odd\):nth-child\(n \+ 3\)\)::after\s*\{[^}]*border-top: 1px solid var\(--line\);/s);
-  assert.doesNotMatch(css, /\.testimonial:last-child:nth-child\(odd\)\s*\{[^}]*grid-column: 1 \/ -1;/s);
-  assert.match(
-    css,
-    /\.testimonial-intro\s*\{[^}]*margin: 0 auto 24px;[^}]*border-top: 1px solid var\(--line\);[^}]*border-bottom: 1px solid var\(--line\);[^}]*background: var\(--paper\);[^}]*font-family: var\(--serif\);[^}]*font-size: clamp\(20px, 1\.8vw, 24px\);[^}]*text-align: center;/s,
-  );
-  assert.match(
-    css,
-    /@media \(max-width: 640px\)[\s\S]*\.testimonial-intro\s*\{[^}]*font-size: 20px;/,
-  );
-  assert.match(css, /\.testimonial blockquote\s*\{[^}]*font-family: var\(--serif\);/s);
-});
-
-test("release facts use the same labels and stay attached to their action", async () => {
-  const [home, css] = await Promise.all([read("public/index.html"), read("public/styles.css")]);
-  const cards = [...home.matchAll(/<article class="release-card\b[\s\S]*?<\/article>/g)];
-  assert.equal(cards.length, 14);
-  assert.deepEqual(cards.slice(0, 4).map(([html]) => html.match(/release-card-([a-z-]+)/)[1]),
-    ['fha', 'toki', 'sakura', 'kagetsu-tohya']);
-  for (const [card] of cards) {
-    if (card.includes('release-card-fha')) {
-      assert.deepEqual([...card.matchAll(/<dt>(.*?)<\/dt>/g)].map(m=>m[1]), ['Includes', 'Online script', 'Runs on']);
-      assert.ok(card.includes('data-release-repo="fate-hollow-ataraxia">English translation · v1.0.0'));
-      assert.ok(card.includes('45,126 Japanese/English lines'));
-      assert.ok(card.includes('href="/fate-hollow-ataraxia/"'));
-      assert.ok(card.includes('src="/fate-hollow-ataraxia-cover.png"'));
-      await read('public/fate-hollow-ataraxia-cover.png');
-      continue;
-    }
-    if (card.includes('release-card-kagetsu-tohya')) {
-      assert.match(card, /English translation · v1\.0\.0<\/p>/);
-      assert.deepEqual([...card.matchAll(/<dt>(.*?)<\/dt>/g)].map(m => m[1]), ['Includes', 'Online script', 'Runs on']);
-      assert.match(card, /src="\/kagetsu-box-art\.webp"/);
-      assert.match(card, /23,087 Japanese\/English passages/);
-      assert.match(card, /href="\/kagetsu-tohya\/"/);
-      continue;
-    }
-    if (card.includes('release-card-mahoyo')) {
-      assert.deepEqual([...card.matchAll(/<dt>(.*?)<\/dt>/g)].map(m => m[1]), ['Includes', 'Online script', 'Runs on']);
-      assert.match(card, /24,143 Japanese\/English passages/);
-      assert.match(card, /href="\/mahoyo\/"/);
-      assert.match(card, /data-release-repo="mahoyo">English translation · v1\.0\.2/);
-      continue;
-    }
-    if (card.includes('release-card-toki')) {
-      assert.deepEqual([...card.matchAll(/<dt>(.*?)<\/dt>/g)].map(m=>m[1]), ['Includes', 'Online script', 'Runs on']);
-      assert.match(card,/48,658 Japanese\/English lines/);
-      assert.match(card,/Standard edition/);
-      assert.match(card,/href="\/sakura-no-toki\/"/);
-      assert.match(card,/sakura-no-toki-box-art\.png/);
-      assert.match(card,/v1\.0\.1/);
-      continue;
-    }
-    if (card.includes('release-card-sakura')) {
-      assert.deepEqual([...card.matchAll(/<dt>(.*?)<\/dt>/g)].map(m=>m[1]), ['Includes', 'Online script', 'Runs on']);
-      assert.match(card,/65,164 Japanese\/English lines/);
-      assert.match(card,/Re:Graphic edition/);
-      assert.match(card,/href="\/sakura-no-uta\/"/);
-      continue;
-    }
-    if (card.includes('release-card-umineko')) {
-      assert.deepEqual([...card.matchAll(/<dt>(.*?)<\/dt>/g)].map((m) => m[1]), ['Includes', 'Online script', 'Runs on']);
-      assert.match(card, /49,115 PC \/ 49,553 PS3 passages/);
-      assert.match(card, /Episodes 1–8 · PC \+ PS3 scripts/);
-      assert.match(card, /class="release-link" href="\/umineko\/">Downloads and instructions/);
-      assert.doesNotMatch(card, /Coming soon|In preparation/);
-      continue;
-    }
-    if (card.includes('release-card-albatross')) {
-      assert.match(card, /data-release-repo="albatross-koukairoku">English translation · v1\.0\.3/);
-      assert.match(card, /src="\/albatross-box-art.png"/);
-      assert.match(card, /13,128 Japanese\/English passages/);
-      assert.match(card, /<dt>Includes<\/dt><dd>Main game<\/dd>/);
-      assert.match(card, /<dt>Runs on<\/dt><dd>Windows \+ Wine<\/dd>/);
-      assert.deepEqual([...card.matchAll(/<dt>(.*?)<\/dt>/g)].map((m) => m[1]), ['Includes', 'Online script', 'Runs on']);
-      assert.match(card, /href="\/albatross-koukairoku\/"/);
-      assert.match(card, /Downloads and instructions/);
-      assert.doesNotMatch(card, /Coming soon/);
-      continue;
-    }
-    if (card.includes('release-card-saihate')) {
-      assert.match(card, /data-release-repo="saihate-no-ima">English translation · v1\.1\.12/);
-      assert.match(card, /src="\/saihate-box-art.png"/);
-      assert.match(card, /46,618 Japanese\/English passages/);
-      assert.match(card, /<dt>Runs on<\/dt><dd>Windows \+ Wine<\/dd>/);
-      assert.match(card, /class="release-link" href="\/saihate-no-ima\/">Downloads and instructions/);
-      assert.match(card, /now in English for the first time/);
-      assert.doesNotMatch(card, /Coming soon|In preparation/);
-    }
-    if (card.includes('release-card-fate')) {
-      assert.deepEqual([...card.matchAll(/<dt>(.*?)<\/dt>/g)].map((m) => m[1]), ["Includes", "Online script", "Runs on"]);
-      assert.match(card, /27,530 Japanese\/English passages/);
-      assert.match(card, /<\/dl>\s*<a class="release-link" href="\/fate-stay-night\/">\s*Downloads and instructions\s*<span aria-hidden="true">→<\/span>\s*<\/a>/);
-      continue;
-    }
-    assert.deepEqual([...card.matchAll(/<dt>(.*?)<\/dt>/g)].map((m) => m[1]), ["Includes", "Online script", "Runs on"]);
-    assert.match(card, /<\/dl>\s*<a class="release-link"/);
-  }
-  assert.match(css, /\.release-description\s*\{[^}]*margin: 36px 0 38px;/s);
-  assert.match(css, /\.release-facts\s*\{[^}]*margin: auto 0 36px;/s);
-  assert.match(css, /\.release-facts > div\s*\{[^}]*align-items: center;/s);
-  assert.match(css, /\.release-link\s*\{[^}]*margin-top: 0;/s);
-});
-
-test("Umineko release uses the standard release bar and supplied box art", async () => {
-  const home = await read("public/index.html");
-  const card = home.match(/<article class="release-card release-card-umineko">[\s\S]*?<\/article>/)?.[0];
-  assert.ok(card, "Umineko release must be present");
-  assert.ok(home.indexOf('release-card-umineko') < home.indexOf('release-card-albatross'));
-  assert.match(card, /data-release-repo="umineko">English translation · v1\.0\.1<\/p>/);
-  assert.match(card, /<h3>UMINEKO NO NAKU KORO NI<\/h3>/);
-  assert.match(card, /An all-new English translation of <em>Umineko no Naku Koro ni<\/em>, with complete translations of both the PC and PS3 scripts available to read online, alongside full audits of the earlier Witch Hunt, Umineko Project, and MangaGamer translations\./);
-  for (const name of ['release-art', 'release-copy', 'bar-title', 'release-description', 'bar-action', 'release-facts']) {
-    assert.ok(card.includes(`class="${name}"`), `retain shared ${name} formatting`);
-  }
-  assert.match(card, /src="\/umineko-box-art\.png" alt="Umineko no Naku Koro ni box art" width="1200" height="1636"/);
-  const image = await readFile(new URL('../public/umineko-box-art.png', import.meta.url));
-  assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
-  assert.equal(image.readUInt32BE(16), 1200);
-  assert.equal(image.readUInt32BE(20), 1636);
 });
 
 test("BLACK SHEEP TOWN uses canonical routes and shared MAO header metrics", async () => {
@@ -497,7 +346,7 @@ test("metadata and public assets use canonical site URLs", async () => {
 
   assert.match(home, /rel="canonical" href="https:\/\/mao-tls\.github\.io\/"/);
   assert.match(home, /property="og:url" content="https:\/\/mao-tls\.github\.io\/"/);
-  assert.match(home, /href="\/styles\.css"/);
+  assert.match(home, /href="\/shelf\.css"/);
   for (const page of [home, mission, notFound]) {
     assert.match(
       page,
@@ -544,10 +393,10 @@ test("navigation and fallback page remain accessible", async () => {
   ]);
 
   assert.match(home, /class="skip-link" href="#releases"/);
-  assert.match(home, /<nav aria-label="Primary navigation">/);
+  assert.match(home, /<nav class="outside" aria-label="Primary navigation">/);
   assert.match(
     home,
-    /href="\/" aria-current="page">Releases<\/a>[\s\S]*href="\/mission\/">Our mission<\/a>[\s\S]*href="https:\/\/github\.com\/MAO-TLs">GitHub<\/a>/,
+    /href="\/" aria-label="MAO Translations home" aria-current="page">MAO Translations<\/a>[\s\S]*href="\/mission\/">Our mission<\/a>[\s\S]*href="https:\/\/github\.com\/MAO-TLs">GitHub<\/a>/,
   );
   assert.match(
     mission,
@@ -555,9 +404,6 @@ test("navigation and fallback page remain accessible", async () => {
   );
   assert.match(home, /aria-labelledby="releases-title"/);
   assert.match(mission, /aria-labelledby="mission-title"/);
-  assert.match(home, /alt="white-album-2 box cover"/);
-  assert.match(home, /alt="bst box cover"/);
-  assert.match(home, /alt="tsukihime box cover"/);
   assert.match(notFound, /meta name="robots" content="noindex"/);
   assert.match(notFound, /href="\/">/);
 });
@@ -613,9 +459,30 @@ test("Pages workflow validates and publishes only the public directory", async (
   assert.match(workflow, /actions\/deploy-pages@v4/);
 });
 
-test("OreTsuba release card links the published game and reader",async()=>{
- const home=await read("public/index.html");
- assert.match(home,/data-release-repo="oretsuba">English translation · v1\.3\.5/);
- assert.match(home,/class="release-link" href="\/oretsuba\/"/);
- assert.match(home,/84,760 Japanese\/English lines/);
+test("shelf search supports aliases, punctuation and clearing empty results", async () => {
+  const input = {value:"", addEventListener(_, fn){this.filter = fn;}, focus(){this.focused = true;}};
+  const button = {addEventListener(_, fn){this.clear = fn;}};
+  const empty = {querySelector:()=>button};
+  const count = {};
+  const tiles = [
+    {pathname:"/white-album-2/", dataset:{alias:"wa2"}, querySelector:()=>({textContent:"WHITE ALBUM 2"})},
+    {pathname:"/cross-channel/", dataset:{alias:"cc"}, querySelector:()=>({textContent:"CROSS†CHANNEL"})},
+  ];
+  const document = {
+    getElementById:id => id === "query" ? input : count,
+    querySelector:selector => selector === ".empty" ? empty : {},
+    querySelectorAll:() => tiles,
+  };
+  vm.runInNewContext(await read("public/shelf.js"), {document});
+  assert.equal(count.textContent, 2);
+  for (const [query, expected] of [["WA 2",[false,true]],["Cross-channel",[true,false]],["unlisted",[true,true]]]) {
+    input.value = query;
+    input.filter();
+    assert.deepEqual(tiles.map(tile => tile.hidden), expected);
+  }
+  assert.equal(empty.hidden, false);
+  button.clear();
+  assert.equal(input.focused, true);
+  assert.equal(empty.hidden, true);
+  assert.equal(count.textContent, 2);
 });

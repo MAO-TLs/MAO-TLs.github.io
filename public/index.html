@@ -7,10 +7,10 @@
       name="description"
       content="Unofficial English translations of Japanese visual novels by MAO."
     />
-    <meta name="theme-color" content="#14191d" />
+    <meta name="theme-color" content="#0f1c29" />
     <link rel="canonical" href="https://mao-tls.github.io/" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/shelf.css" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MAO Translations" />
     <meta property="og:title" content="MAO Translations — Releases" />
@@ -26,456 +26,270 @@
       content="Download MAO’s English releases, installation guides, and bilingual scripts."
     />
     <title>MAO Translations — Releases</title>
-  <link rel="stylesheet" href="/release-bars.css?v=20261216-fha" />
   <link rel="stylesheet" href="wordmark.css?v=20261030" />
 </head>
-  <body class="release-bars">
+  <body>
     <a class="skip-link" href="#releases">Skip to releases</a>
 
-    <header class="site-header">
-      <div class="shell masthead">
-        <a class="brand" href="/" aria-label="MAO Translations home">MAO Translations</a>
-        <nav aria-label="Primary navigation">
-          <a href="/" aria-current="page">Releases</a>
-          <a href="/mission/">Our mission</a>
-          <a href="https://github.com/MAO-TLs">GitHub</a>
-        </nav>
+    <header>
+      <div class="wrap mast">
+        <a class="wordmark" href="/" aria-label="MAO Translations home" aria-current="page">MAO Translations</a>
+        <nav class="outside" aria-label="Primary navigation"><a href="/mission/">Our mission</a><a href="https://github.com/MAO-TLs">GitHub</a></nav>
       </div>
     </header>
-
     <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="shell hero-grid">
-          <div class="hero-copy">
-            <h1 id="hero-title">
-              We translate Japanese visual novels into English.
-            </h1>
-            <p class="hero-dek">
-              Download our patches or read the complete Japanese and English
-              scripts online.
-            </p>
+      <aside class="banner" aria-label="Latest release">
+        <div class="wrap">
+          <div class="kicker">Latest release <span aria-hidden="true">·</span> <span data-release-repo="fate-hollow-ataraxia">v1.0.0</span></div>
+          <h2><a href="/fate-hollow-ataraxia/">FATE/HOLLOW ATARAXIA</a></h2>
+          <p>Four days in Fuyuki, over and over again. The complete English translation for Ultimate Edition.</p>
+          <div class="links"><a href="/fate-hollow-ataraxia/">Downloads &amp; instructions</a></div>
+        </div>
+      </aside>
+      <section class="wrap catalog" id="releases" aria-labelledby="releases-title">
+        <div class="toolbar">
+          <h1 id="releases-title">Releases A–Z <span id="count" aria-live="polite">14</span></h1>
+          <div class="controls" hidden>
+            <label class="find">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input id="query" type="search" placeholder="Find a title" aria-label="Find a title" autocomplete="off">
+            </label>
           </div>
         </div>
+        <div id="content" class="shelf">
+          <a class="tile" href="/albatross-koukairoku/">
+            <img src="/albatross-box-art.png" alt="">
+            <h2>ALBATROSS KOUKAIROKU</h2>
+            <span class="sub">English patch · <span data-release-repo="albatross-koukairoku">v1.0.3</span></span>
+          </a>
+          <a class="tile" href="/black-sheep-town/" data-alias="bst">
+            <img src="/bst-cover.png" alt="">
+            <h2>BLACK SHEEP TOWN</h2>
+            <span class="sub">English patch · <span data-release-repo="black-sheep-town">v1.3.0</span></span>
+          </a>
+          <a class="tile" href="/cross-channel/" data-alias="cc">
+            <img src="/cross-channel-cover.png" alt="">
+            <h2>CROSS†CHANNEL</h2>
+            <span class="sub">English patch · <span data-release-repo="cross-channel">v2.1.1</span></span>
+          </a>
+          <a class="tile" href="/fate-hollow-ataraxia/" data-alias="fha">
+            <img src="/fate-hollow-ataraxia-cover.png" alt="">
+            <h2>FATE/HOLLOW ATARAXIA</h2>
+            <span class="sub">English patch · <span data-release-repo="fate-hollow-ataraxia">v1.0.0</span></span>
+          </a>
+          <a class="tile" href="/fate-stay-night/" data-alias="fsn">
+            <img src="/fate-stay-night-cover.png" alt="">
+            <h2>FATE/STAY NIGHT</h2>
+            <span class="sub">English patch · <span data-release-repo="fate-stay-night">v1.3.2</span></span>
+          </a>
+          <a class="tile" href="/kagetsu-tohya/">
+            <img src="/kagetsu-box-art.webp" alt="">
+            <h2>KAGETSU TOHYA</h2>
+            <span class="sub">Browser edition · v1.0.0</span>
+          </a>
+          <a class="tile" href="/mahoyo/" data-alias="mahoyo">
+            <img src="/mahoyo-box-art.png" alt="">
+            <h2>MAHOUTSUKAI NO YORU</h2>
+            <span class="sub">English patch · <span data-release-repo="mahoyo">v1.0.2</span></span>
+          </a>
+          <a class="tile" href="/oretsuba/">
+            <img src="/oretsuba-box-art.png" alt="">
+            <h2>ORETACHI NI TSUBASA WA NAI</h2>
+            <span class="sub">English patch · <span data-release-repo="oretsuba">v1.3.5</span></span>
+          </a>
+          <a class="tile" href="/saihate-no-ima/">
+            <img src="/saihate-box-art.png" alt="">
+            <h2>SAIHATE NO IMA</h2>
+            <span class="sub">English patch · <span data-release-repo="saihate-no-ima">v1.1.12</span></span>
+          </a>
+          <a class="tile" href="/sakura-no-toki/" data-alias="sakutoki">
+            <img src="/sakura-no-toki-box-art.png" alt="">
+            <h2>SAKURA NO TOKI</h2>
+            <span class="sub">English patch · <span data-release-repo="sakura-no-toki">v1.0.1</span></span>
+          </a>
+          <a class="tile" href="/sakura-no-uta/" data-alias="sakuuta">
+            <img src="/sakura-no-uta-box-art.webp" alt="">
+            <h2>SAKURA NO UTA</h2>
+            <span class="sub">English patch · <span data-release-repo="sakura-no-uta">v1.2.1</span></span>
+          </a>
+          <a class="tile" href="/tsukihime/">
+            <img src="/tsukihime-cover.png" alt="">
+            <h2>TSUKIHIME</h2>
+            <span class="sub">Browser edition · v2.0.0</span>
+          </a>
+          <a class="tile" href="/umineko/">
+            <img src="/umineko-box-art.png" alt="">
+            <h2>UMINEKO NO NAKU KORO NI</h2>
+            <span class="sub">English patch · <span data-release-repo="umineko">v1.0.1</span></span>
+          </a>
+          <a class="tile" href="/white-album-2/" data-alias="wa2">
+            <img src="/white-album-2-cover.png" alt="">
+            <h2>WHITE ALBUM 2</h2>
+            <span class="sub">English patch · <span data-release-repo="white-album-2">v2.1.0</span></span>
+          </a>
+        </div>
+        <div class="empty" hidden>No titles found. <button type="button">Clear search</button></div>
       </section>
+      <section class="voices" aria-labelledby="testimonial-label">
+        <div class="statement"><div class="wrap"><p class="testimonial-intro"><span class="opening">MAO Translations introduced the first full-scale agentic visual novel translation workflow in the summer of 2026.</span> <span class="purpose">We apply it in both directions: to bring works from the untranslated backlog into English, and to audit and replace inherited translations that do not survive comparison against the Japanese.</span></p></div></div>
+        <details class="wrap">
+          <summary id="testimonial-label">Testimonials</summary>
+          <div class="testimonial-grid">
+              <figure class="testimonial">
+                <blockquote>
+                  <p>
+                    “There are many depressing moments of what most people would
+                    describe as ‘human ingenuity,’ coming up with creative
+                    solutions to difficult problems while avoiding translationese.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <a
+                    href="https://www.reddit.com/r/visualnovels/comments/1vvf26c/mao_translations_presents_black_sheep_town_and/p5dlree/"
+                  ><strong>Quof</strong></a>, professional translator
+                  of <em>Ascendance of a Bookworm</em> and
+                  <em>Lazy Dungeon Master</em>, on MAO’s English
+                  translation of <em>BLACK SHEEP TOWN</em>
+                </figcaption>
+              </figure>
 
-      <section class="releases" id="releases" aria-labelledby="releases-title">
-        <div class="shell">
-          <div class="section-heading">
-            <h2 id="releases-title">Releases</h2>
-          </div>
+              <figure class="testimonial">
+                <blockquote>
+                  <p>
+                    “Far superior to the existing Todokanai TL… the definitive way
+                    to read <em>WHITE ALBUM 2</em> if you are unable to read the original
+                    Japanese.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <a href="https://www.reddit.com/user/gambs/"
+                  ><strong>gambs</strong></a>, r/visualnovels head moderator,
+                  JLPT N1 + Kanken 2, on MAO’s English translation of
+                  <em>WHITE ALBUM 2</em>
+                </figcaption>
+              </figure>
+              <figure class="testimonial">
+                <blockquote>
+                  <p>
+                    “It just reads so incredibly well I feel it will take some time
+                    to adjust back to the more amateurishly written translations
+                    VNs normally get.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <strong>Anonymous</strong>, /vn/, on MAO’s English
+                  translation of <em>BLACK SHEEP TOWN</em>
+                </figcaption>
+              </figure>
 
-          <div class="release-catalog">
-          <article class="release-card release-card-fha">
-            <div class="release-art"><img src="/fate-hollow-ataraxia-cover.png" alt="Fate/hollow ataraxia box art" width="683" height="986" /></div>
-            <div class="release-copy">
-              <div class="bar-title"><p class="release-kicker" data-release-repo="fate-hollow-ataraxia">English translation · v1.0.0</p><h3>FATE/HOLLOW ATARAXIA</h3></div>
-              <p class="release-description">Four days in Fuyuki, over and over again. MAO’s English translation of <em>Fate/hollow ataraxia</em> brings the original PC story, side trips and minigames to Ultimate Edition.</p>
-              <div class="bar-action"><dl class="release-facts"><div><dt>Includes</dt><dd>Complete game · Ultimate Edition</dd></div><div><dt>Online script</dt><dd>45,126 Japanese/English lines</dd></div><div><dt>Runs on</dt><dd>Windows</dd></div></dl>
-              <a class="release-link" href="/fate-hollow-ataraxia/">Downloads and instructions <span aria-hidden="true">→</span></a></div>
+              <figure class="testimonial">
+                <blockquote>
+                  <p>
+                    “I regularly read high level Japanese literature, and I don’t
+                    even think AI translations are usually good, but by comparison,
+                    no one can deny this is a huge improvement.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <a href="https://www.reddit.com/r/visualnovels/comments/1v94bs3/white_album_2_retranslation_available_now/p0hk78a/"
+                  ><strong>TeacherSterling</strong></a>, r/visualnovels, on
+                  MAO’s English translation of <em>WHITE ALBUM 2</em>
+                </figcaption>
+              </figure>
+
+              <figure class="testimonial">
+                <blockquote>
+                  <p>
+                    “MAO’s translation is so good and fun to read. I want to
+                    reread the entire VN with this translation.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <a href="https://boards.4chan.org/vg/thread/580811838#p580829528"
+                  ><strong>Anonymous</strong></a>, /vn/, on MAO’s English
+                  translation of <em>Fate/stay night</em>
+                </figcaption>
+              </figure>
+
+              <figure class="testimonial">
+                <blockquote>
+                  <p>
+                    “This one might be better than all previous human translations!”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <a href="https://boards.4chan.org/jp/thread/51229213#p51253426"
+                  ><strong>Anonymous</strong></a>, /jp/, on MAO’s English
+                  translation of <em>Fate/stay night</em>
+                </figcaption>
+              </figure>
+
+              <figure class="testimonial">
+                <blockquote>
+                  <p>
+                    “…this translation has been a marked improvement over legacy
+                    mirror moon’s work.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <a href="https://github.com/MAO-TLs/tsukihime/issues/19"
+                  ><strong>Kisetsunai</strong></a>, GitHub,
+                  on MAO’s English translation of <em>Tsukihime</em>
+                </figcaption>
+              </figure>
+
+              <figure class="testimonial">
+                <blockquote>
+                  <p>“MAO’s prose feels like a breath of fresh air.”</p>
+                </blockquote>
+                <figcaption>
+                  <a href="https://boards.4chan.org/vg/thread/580909632#p580935259"
+                  ><strong>Anonymous</strong></a>, /vn/
+                </figcaption>
+              </figure>
+              <figure class="testimonial">
+                <blockquote>
+                  <p>
+                    “Well, it looks kino. Seems to capture the tone of the narration
+                    well, and each protagonist has very distinct voices, which would
+                    be the most important part.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <a href="https://boards.4chan.org/vg/thread/582129626#p582178381"
+                  ><strong>Anonymous</strong></a>, /vn/, on MAO’s English
+                  translation of <em>Oretachi ni Tsubasa wa Nai</em>
+                </figcaption>
+              </figure>
+              <figure class="testimonial">
+                <blockquote>
+                  <p>“I looked through about three of my favorite passages from <em>Saihate no Ima</em>. They were all translated well.”</p>
+                </blockquote>
+                <figcaption>
+                  <a href="https://boards.4chan.org/vg/thread/583384182#p583399401"><strong>Anonymous</strong></a>, /vn/, on MAO’s English
+                  translation of <em>Saihate no Ima</em>
+                </figcaption>
+              </figure>
+              <figure class="testimonial">
+                <blockquote>
+                  <p>“We’re all reading <em>Saihate no Ima</em>. MAO really does it for the people.”</p>
+                </blockquote>
+                <figcaption>
+                  <a href="https://boards.4chan.org/vg/thread/583384182#p583396796"><strong>Anonymous</strong></a>, /vn/, on MAO’s English
+                  translation of <em>Saihate no Ima</em>
+                </figcaption>
+              </figure>
+              <figure class="testimonial">
+                <blockquote>
+                  <p>“This <em>Oretsuba</em> translation is legit amazing.”</p>
+                </blockquote>
+                <figcaption>
+                  <a href="https://boards.4chan.org/vg/thread/583384182#p583384473"><strong>Anonymous</strong></a>, /vn/, on MAO’s English
+                  translation of <em>Oretachi ni Tsubasa wa Nai</em>
+                </figcaption>
+              </figure>
             </div>
-          </article>
-          <article class="release-card release-card-toki">
-            <div class="release-art"><img src="/sakura-no-toki-box-art.png" alt="Sakura no Toki box art" width="528" height="704" /></div>
-            <div class="release-copy">
-              <div class="bar-title"><p class="release-kicker" data-release-repo="sakura-no-toki">English translation · v1.0.1</p><h3>SAKURA NO TOKI</h3></div>
-              <p class="release-description">An English translation of <em>Sakura no Toki</em>, with its literary references, wordplay, and echoes of <em>Sakura no Uta</em> carried into English. The complete game patch and unabridged bilingual script are available now.</p>
-              <div class="bar-action"><dl class="release-facts"><div><dt>Includes</dt><dd>Complete game · Standard edition</dd></div><div><dt>Online script</dt><dd>48,658 Japanese/English lines</dd></div><div><dt>Runs on</dt><dd>Windows + Wine</dd></div></dl>
-              <a class="release-link" href="/sakura-no-toki/">Downloads and instructions <span aria-hidden="true">→</span></a></div>
-            </div>
-          </article>
-          <article class="release-card release-card-sakura">
-            <div class="release-art"><img src="/sakura-no-uta-box-art.webp" alt="Sakura no Uta box art" width="1620" height="2160" /></div>
-            <div class="release-copy">
-              <div class="bar-title"><p class="release-kicker" data-release-repo="sakura-no-uta">English translation · v1.2.1</p><h3>SAKURA NO UTA</h3></div>
-              <p class="release-description">An English translation of <em>Sakura no Uta</em>, with its literary references, wordplay, and distinct character voices carried into English. The complete game patch and unabridged bilingual script are available now.</p>
-              <div class="bar-action"><dl class="release-facts"><div><dt>Includes</dt><dd>Complete game · Re:Graphic edition</dd></div><div><dt>Online script</dt><dd>65,164 Japanese/English lines</dd></div><div><dt>Runs on</dt><dd>Windows + Wine</dd></div></dl>
-              <a class="release-link" href="/sakura-no-uta/">Downloads and instructions <span aria-hidden="true">→</span></a></div>
-            </div>
-          </article>
-          <article class="release-card release-card-kagetsu-tohya" id="kagetsu-tohya">
-            <div class="release-art"><img src="/kagetsu-box-art.webp" alt="Kagetsu Tohya box art" width="600" height="900" /></div>
-            <div class="release-copy">
-              <div class="bar-title"><p class="release-kicker">English translation · v1.0.0</p><h3>KAGETSU TOHYA</h3></div>
-              <p class="release-description">TYPE-MOON’s 2001 follow-up to <em>Tsukihime</em>. Play the visual novel in your browser or read the Japanese and MAO English scripts side by side.</p>
-              <div class="bar-action"><dl class="release-facts"><div><dt>Includes</dt><dd>Full game</dd></div><div><dt>Online script</dt><dd>23,087 Japanese/English passages</dd></div><div><dt>Runs on</dt><dd>Modern desktop browsers</dd></div></dl>
-              <a class="release-link" href="/kagetsu-tohya/">Play online and read script <span aria-hidden="true">→</span></a></div>
-            </div>
-          </article>
-          <article class="release-card release-card-mahoyo">
-            <div class="release-art"><img src="/mahoyo-box-art.png" alt="Mahoutsukai no Yoru box art with Aoko, Soujuurou, and Alice" width="1238" height="1500" /></div>
-            <div class="release-copy">
-              <div class="bar-title"><p class="release-kicker" data-release-repo="mahoyo">English translation · v1.0.2</p><h3>MAHOUTSUKAI NO YORU</h3></div>
-              <p class="release-description">Read Aoko, Alice, and Soujuurou’s story in MAO English alongside the original Japanese, or play the translation in the Steam edition of <em>Mahoutsukai no Yoru</em>.</p>
-              <div class="bar-action"><dl class="release-facts"><div><dt>Includes</dt><dd>Main story · Extra scenarios · Choices</dd></div><div><dt>Online script</dt><dd>24,143 Japanese/English passages</dd></div><div><dt>Runs on</dt><dd>Steam edition for Windows</dd></div></dl>
-              <a class="release-link" href="/mahoyo/">Downloads and instructions <span aria-hidden="true">→</span></a></div>
-            </div>
-          </article>
-          <article class="release-card release-card-umineko">
-            <div class="release-art"><img src="/umineko-box-art.png" alt="Umineko no Naku Koro ni box art" width="1200" height="1636" /></div>
-            <div class="release-copy">
-              <div class="bar-title"><p class="release-kicker" data-release-repo="umineko">English translation · v1.0.1</p><h3>UMINEKO NO NAKU KORO NI</h3></div>
-              <p class="release-description">An all-new English translation of <em>Umineko no Naku Koro ni</em>, with complete translations of both the PC and PS3 scripts available to read online, alongside full audits of the earlier Witch Hunt, Umineko Project, and MangaGamer translations.</p>
-              <div class="bar-action"><dl class="release-facts"><div><dt>Includes</dt><dd>Episodes 1–8 · PC + PS3 scripts</dd></div><div><dt>Online script</dt><dd>49,115 PC / 49,553 PS3 passages</dd></div><div><dt>Runs on</dt><dd>Umineko Project</dd></div></dl>
-              <a class="release-link" href="/umineko/">Downloads and instructions <span aria-hidden="true">→</span></a></div>
-            </div>
-          </article>
-          <article class="release-card release-card-albatross">
-            <div class="release-art"><img src="/albatross-box-art.png" alt="Albatross Koukairoku box art" width="411" height="560" loading="lazy" /></div>
-            <div class="release-copy">
-              <div class="bar-title"><p class="release-kicker" data-release-repo="albatross-koukairoku">English translation · v1.0.3</p><h3>ALBATROSS KOUKAIROKU</h3></div>
-              <p class="release-description">raiL-soft’s <em>Albatross Koukairoku</em>, now available in English. A complete game patch and unabridged bilingual reader, preserving its notorious eccentricity, singular voice, and Mareni’s uncompromising prose.</p>
-              <div class="bar-action"><dl class="release-facts"><div><dt>Includes</dt><dd>Main game</dd></div><div><dt>Online script</dt><dd>13,128 Japanese/English passages</dd></div><div><dt>Runs on</dt><dd>Windows + Wine</dd></div></dl>
-              <a class="release-link" href="/albatross-koukairoku/">Downloads and instructions <span aria-hidden="true">→</span></a></div>
-            </div>
-          </article>
-          <article class="release-card release-card-saihate">
-            <div class="release-art"><img src="/saihate-box-art.png" alt="Saihate no Ima box art" width="696" height="994" loading="lazy" /></div>
-            <div class="release-copy">
-              <div class="bar-title"><p class="release-kicker" data-release-repo="saihate-no-ima">English translation · v1.1.12</p><h3>SAIHATE NO IMA</h3></div>
-              <p class="release-description"><em>Saihate no Ima</em>, now in English for the first time. A complete translation from the Japanese, with attention to accuracy, character voice, and natural literary English.</p>
-              <div class="bar-action"><dl class="release-facts"><div><dt>Includes</dt><dd>Main game</dd></div><div><dt>Online script</dt><dd>46,618 Japanese/English passages</dd></div><div><dt>Runs on</dt><dd>Windows + Wine</dd></div></dl>
-              <a class="release-link" href="/saihate-no-ima/">Downloads and instructions <span aria-hidden="true">→</span></a></div>
-            </div>
-          </article>
-          <article class="release-card release-card-oretsuba">
-<div class="release-art"><img src="/oretsuba-box-art.png" alt="Oretachi ni Tsubasa wa Nai box art" width="411" height="560" /></div>
-<div class="release-copy"><div class="bar-title"><p class="release-kicker" data-release-repo="oretsuba">English translation · v1.3.5</p><h3>ORETACHI NI TSUBASA WA NAI</h3></div>
-<p class="release-description">Navel’s magnum opus <em>Oretachi ni Tsubasa wa Nai</em> is now available for the first time in English. A complete translation from the Japanese, with attention to accuracy, character voice, and natural literary English. Now including <em>Prelude</em> and <em>AfterStory</em>.</p>
-<div class="bar-action"><dl class="release-facts"><div><dt>Includes</dt><dd>Main game + <em>Prelude</em> + <em>AfterStory</em></dd></div><div><dt>Online script</dt><dd>84,760 Japanese/English lines</dd></div><div><dt>Runs on</dt><dd>Windows + Wine</dd></div></dl>
-<a class="release-link" href="/oretsuba/">Downloads and instructions <span aria-hidden="true">→</span></a></div></div></article>
-          <article class="release-card release-card-fate">
-            <div class="release-art"><img src="/fate-stay-night-cover.png" alt="Fate/stay night box cover" width="1200" height="1800" loading="lazy" /></div>
-            <div class="release-copy">
-              <div class="bar-title"><p class="release-kicker" data-release-repo="fate-stay-night">English translation · v1.3.2</p>
-              <h3>FATE/STAY NIGHT</h3></div>
-              <p class="release-description">
-                An English language patch for <em>Fate/stay night Réalta Nua Ultimate Edition</em>,
-                covering all three routes with original and all-ages text. The complete
-                Japanese and MAO English script is also available online.
-              </p>
-              <div class="bar-action"><dl class="release-facts">
-                <div><dt>Includes</dt><dd>English XP3 · Original + all-ages</dd></div>
-                <div><dt>Online script</dt><dd>27,530 Japanese/English passages</dd></div>
-                <div><dt>Runs on</dt><dd>Windows · Ultimate Edition</dd></div>
-              </dl>
-              <a class="release-link" href="/fate-stay-night/">
-                Downloads and instructions
-                <span aria-hidden="true">→</span>
-              </a></div>
-            </div>
-          </article>
-
-          <article class="release-card">
-            <div class="release-art"><img src="/white-album-2-cover.png" alt="white-album-2 box cover" width="400" height="600" loading="lazy" /></div>
-
-            <div class="release-copy">
-              <div class="bar-title"><p class="release-kicker" data-release-repo="white-album-2">English translation · v2.1.0</p>
-              <h3>WHITE ALBUM 2</h3></div>
-              <p class="release-description">
-                This release translates
-                <em>WHITE ALBUM 2 Extended Edition</em> in full: the main game,
-                <em>Special Contents</em>, all eleven audio dramas, all fifteen
-                main-game movies, and two digital novels. The complete Japanese
-                and English game script is also available online.
-              </p>
-
-              <div class="bar-action"><dl class="release-facts">
-                <div>
-                  <dt>Includes</dt>
-                  <dd>Main game + <em>Special Contents</em></dd>
-                </div>
-                <div>
-                  <dt>Online script</dt>
-                  <dd>77,198 Japanese/English lines</dd>
-                </div>
-                <div>
-                  <dt>Runs on</dt>
-                  <dd>Windows + Wine/CrossOver</dd>
-                </div>
-              </dl>
-
-              <a class="release-link" href="/white-album-2/">
-                Downloads and instructions
-                <span aria-hidden="true">→</span>
-              </a></div>
-            </div>
-          </article>
-
-          <article class="release-card release-card-cross-channel">
-            <div class="release-art"><img src="/cross-channel-cover.png" alt="cross-channel box cover" width="400" height="600" loading="lazy" /></div>
-
-            <div class="release-copy">
-              <div class="bar-title"><p class="release-kicker" data-release-repo="cross-channel">English translation · v2.1.1</p>
-              <h3>CROSS†CHANNEL</h3></div>
-              <p class="release-description">
-                An English patch for <em>CROSS†CHANNEL ～FINAL COMPLETE～</em>,
-                the Japanese and MAO English script, a source audit of George Henry Shaft’s translation,
-                and a fully annotated edition of his approximately 160,000-word
-                <em>On Cross Channel</em> monograph.
-              </p>
-
-              <div class="bar-action"><dl class="release-facts">
-                <div>
-                  <dt>Includes</dt>
-                  <dd>Main game + <em>FINAL COMPLETE</em> content</dd>
-                </div>
-                <div>
-                  <dt>Online script</dt>
-                  <dd>54,316 Japanese/English lines</dd>
-                </div>
-                <div>
-                  <dt>Runs on</dt>
-                  <dd>Windows + Wine</dd>
-                </div>
-              </dl>
-
-              <a class="release-link" href="/cross-channel/">
-                Downloads and instructions
-                <span aria-hidden="true">→</span>
-              </a></div>
-            </div>
-          </article>
-
-          <article class="release-card release-card-bst">
-            <div class="release-art"><img src="/bst-cover.png" alt="bst box cover" width="400" height="600" loading="lazy" /></div>
-
-            <div class="release-copy">
-              <div class="bar-title"><p class="release-kicker" data-release-repo="black-sheep-town">English translation · v1.3.0</p>
-              <h3>BLACK SHEEP TOWN</h3></div>
-              <p class="release-description">
-                A complete English translation of <em>BLACK SHEEP TOWN</em>,
-                released with a verified Steam Windows/Wine installer
-                and the full Japanese and English script online.
-              </p>
-
-              <div class="bar-action"><dl class="release-facts">
-                <div>
-                  <dt>Includes</dt>
-                  <dd>Full game</dd>
-                </div>
-                <div>
-                  <dt>Online script</dt>
-                  <dd>29,753 Japanese/English passages</dd>
-                </div>
-                <div>
-                  <dt>Runs on</dt>
-                  <dd>Windows + Wine</dd>
-                </div>
-              </dl>
-
-              <a class="release-link" href="/black-sheep-town/">
-                Downloads and instructions
-                <span aria-hidden="true">→</span>
-              </a></div>
-            </div>
-          </article>
-
-          <article class="release-card release-card-tsukihime">
-            <div class="release-art"><img src="/tsukihime-cover.png" alt="tsukihime box cover" width="400" height="600" loading="lazy" /></div>
-
-            <div class="release-copy">
-              <div class="bar-title"><p class="release-kicker">English translation · v2.0.0</p>
-              <h3>TSUKIHIME</h3></div>
-              <p class="release-description">
-                A complete English browser edition of <em>Tsukihime</em>
-                (2000), translating all five routes, the prologue, and the
-                epilogue. Play the visual novel online, read the complete
-                Japanese and English script, or inspect the public source audit
-                of the earlier mirror moon translation.
-              </p>
-
-              <div class="bar-action"><dl class="release-facts">
-                <div>
-                  <dt>Includes</dt>
-                  <dd>Full game</dd>
-                </div>
-                <div>
-                  <dt>Online script</dt>
-                  <dd>14,620 Japanese/English passages</dd>
-                </div>
-                <div>
-                  <dt>Runs on</dt>
-                  <dd>Modern desktop browsers</dd>
-                </div>
-              </dl>
-
-              <a class="release-link" href="/tsukihime/">
-                Play online and read script
-                <span aria-hidden="true">→</span>
-              </a></div>
-            </div>
-          </article>
-
-
-
-          </div>
-        </div>
-      </section>
-
-      <section class="testimonials" aria-label="Independent assessments">
-        <p class="shell testimonial-intro">
-          MAO Translations introduced the first full-scale agentic visual novel
-          translation workflow in the summer of 2026. We apply it in both
-          directions: to bring works from the untranslated backlog into English,
-          and to audit and replace inherited translations that do not survive
-          comparison against the Japanese.
-        </p>
-
-        <div class="shell testimonial-grid">
-          <figure class="testimonial">
-            <blockquote>
-              <p>
-                “There are many depressing moments of what most people would
-                describe as ‘human ingenuity,’ coming up with creative
-                solutions to difficult problems while avoiding translationese.”
-              </p>
-            </blockquote>
-            <figcaption>
-              <a
-                href="https://www.reddit.com/r/visualnovels/comments/1vvf26c/mao_translations_presents_black_sheep_town_and/p5dlree/"
-              ><strong>Quof</strong></a>, professional translator
-              of <em>Ascendance of a Bookworm</em> and
-              <em>Lazy Dungeon Master</em>, on MAO’s English
-              translation of <em>BLACK SHEEP TOWN</em>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonial">
-            <blockquote>
-              <p>
-                “Far superior to the existing Todokanai TL… the definitive way
-                to read <em>WHITE ALBUM 2</em> if you are unable to read the original
-                Japanese.”
-              </p>
-            </blockquote>
-            <figcaption>
-              <a href="https://www.reddit.com/user/gambs/"
-              ><strong>gambs</strong></a>, r/visualnovels head moderator,
-              JLPT N1 + Kanken 2, on MAO’s English translation of
-              <em>WHITE ALBUM 2</em>
-            </figcaption>
-          </figure>
-          <figure class="testimonial">
-            <blockquote>
-              <p>
-                “It just reads so incredibly well I feel it will take some time
-                to adjust back to the more amateurishly written translations
-                VNs normally get.”
-              </p>
-            </blockquote>
-            <figcaption>
-              <strong>Anonymous</strong>, /vn/, on MAO’s English
-              translation of <em>BLACK SHEEP TOWN</em>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonial">
-            <blockquote>
-              <p>
-                “I regularly read high level Japanese literature, and I don’t
-                even think AI translations are usually good, but by comparison,
-                no one can deny this is a huge improvement.”
-              </p>
-            </blockquote>
-            <figcaption>
-              <a href="https://www.reddit.com/r/visualnovels/comments/1v94bs3/white_album_2_retranslation_available_now/p0hk78a/"
-              ><strong>TeacherSterling</strong></a>, r/visualnovels, on
-              MAO’s English translation of <em>WHITE ALBUM 2</em>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonial">
-            <blockquote>
-              <p>
-                “MAO’s translation is so good and fun to read. I want to
-                reread the entire VN with this translation.”
-              </p>
-            </blockquote>
-            <figcaption>
-              <a href="https://boards.4chan.org/vg/thread/580811838#p580829528"
-              ><strong>Anonymous</strong></a>, /vn/, on MAO’s English
-              translation of <em>Fate/stay night</em>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonial">
-            <blockquote>
-              <p>
-                “This one might be better than all previous human translations!”
-              </p>
-            </blockquote>
-            <figcaption>
-              <a href="https://boards.4chan.org/jp/thread/51229213#p51253426"
-              ><strong>Anonymous</strong></a>, /jp/, on MAO’s English
-              translation of <em>Fate/stay night</em>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonial">
-            <blockquote>
-              <p>
-                “…this translation has been a marked improvement over legacy
-                mirror moon’s work.”
-              </p>
-            </blockquote>
-            <figcaption>
-              <a href="https://github.com/MAO-TLs/tsukihime/issues/19"
-              ><strong>Kisetsunai</strong></a>, GitHub,
-              on MAO’s English translation of <em>Tsukihime</em>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonial">
-            <blockquote>
-              <p>“MAO’s prose feels like a breath of fresh air.”</p>
-            </blockquote>
-            <figcaption>
-              <a href="https://boards.4chan.org/vg/thread/580909632#p580935259"
-              ><strong>Anonymous</strong></a>, /vn/
-            </figcaption>
-          </figure>
-          <figure class="testimonial">
-            <blockquote>
-              <p>
-                “Well, it looks kino. Seems to capture the tone of the narration
-                well, and each protagonist has very distinct voices, which would
-                be the most important part.”
-              </p>
-            </blockquote>
-            <figcaption>
-              <a href="https://boards.4chan.org/vg/thread/582129626#p582178381"
-              ><strong>Anonymous</strong></a>, /vn/, on MAO’s English
-              translation of <em>Oretachi ni Tsubasa wa Nai</em>
-            </figcaption>
-          </figure>
-          <figure class="testimonial">
-            <blockquote>
-              <p>“I looked through about three of my favorite passages from <em>Saihate no Ima</em>. They were all translated well.”</p>
-            </blockquote>
-            <figcaption>
-              <a href="https://boards.4chan.org/vg/thread/583384182#p583399401"><strong>Anonymous</strong></a>, /vn/, on MAO’s English
-              translation of <em>Saihate no Ima</em>
-            </figcaption>
-          </figure>
-          <figure class="testimonial">
-            <blockquote>
-              <p>“We’re all reading <em>Saihate no Ima</em>. MAO really does it for the people.”</p>
-            </blockquote>
-            <figcaption>
-              <a href="https://boards.4chan.org/vg/thread/583384182#p583396796"><strong>Anonymous</strong></a>, /vn/, on MAO’s English
-              translation of <em>Saihate no Ima</em>
-            </figcaption>
-          </figure>
-          <figure class="testimonial">
-            <blockquote>
-              <p>“This <em>Oretsuba</em> translation is legit amazing.”</p>
-            </blockquote>
-            <figcaption>
-              <a href="https://boards.4chan.org/vg/thread/583384182#p583384473"><strong>Anonymous</strong></a>, /vn/, on MAO’s English
-              translation of <em>Oretachi ni Tsubasa wa Nai</em>
-            </figcaption>
-          </figure>
-        </div>
+        </details>
       </section>
     </main>
 
@@ -490,7 +304,7 @@
         <p class="footer-tripcode">4chan · <strong>MAO-TLs !!mvGN4FlTteu</strong> <span>(formerly !!y4htn59qE5G)</span></p>
       </div>
     </footer>
-    <script src="/release-layout.js" defer></script>
-    <script src="/release-versions.js" defer></script>
+    <script src="/shelf.js" defer></script>
+    <script src="/release-versions.js?v=shelf" defer></script>
   </body>
 </html>
