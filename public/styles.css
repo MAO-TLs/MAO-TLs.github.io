@@ -613,6 +613,11 @@ footer {
   background: var(--ink);
 }
 
+.footer-tripcode strong,
+.footer-tripcode span {
+  white-space: nowrap;
+}
+
 .footer-note {
   display: flex;
   flex-direction: column;

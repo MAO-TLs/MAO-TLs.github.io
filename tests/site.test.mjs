@@ -3,10 +3,10 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
 
-test("homepage shows the exact public tripcode in its footer", async () => {
+test("homepage footer identifies the current and former 4chan tripcodes", async () => {
   const html = await read("public/index.html");
-  assert.match(html, /<footer>[\s\S]*<p class="footer-tripcode">4chan · <strong>MAO-TLs !!y4htn59qE5G<\/strong><\/p>[\s\S]*<\/footer>/);
-  assert.doesNotMatch(html.split('<footer>')[0], /y4htn59qE5G/);
+  assert.match(html, /<footer>[\s\S]*<p class="footer-tripcode">4chan · <strong>MAO-TLs !!mvGN4FlTteu<\/strong> <span>\(formerly !!y4htn59qE5G\)<\/span><\/p>[\s\S]*<\/footer>/);
+  assert.doesNotMatch(html.split('<footer>')[0], /mvGN4FlTteu|y4htn59qE5G/);
   assert.match(html, /<p class="footer-email"><a href="mailto:mao-tls@proton\.me">mao-tls@proton\.me<\/a><\/p>\s*<p class="footer-tripcode">/);
 });
 
