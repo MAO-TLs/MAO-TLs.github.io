@@ -35,3 +35,8 @@
  .release-bars .release-description { grid-column:1 / -1; margin:0 18px; }
  .release-bars .bar-action { grid-column:1 / -1; margin:0 18px 20px; }
 }
+
+/* Exclude the white scanner margin from the 683 × 986 cover. */
+.release-bars .release-card-fha .release-art img {
+  scale: 1.024;
+}
