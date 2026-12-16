@@ -22,9 +22,10 @@
       signal: AbortSignal.timeout(5000),
     }).then(response => response.ok ? response.json() : Promise.reject())
       .then(release => {
-        if (release.draft || release.prerelease || !valid(release.tag_name) || !newer(release.tag_name)) return;
-        show(release.tag_name);
-        try { localStorage.setItem(key, JSON.stringify({tag: release.tag_name, at: Date.now()})); } catch {}
+        const tag = release.tag_name?.startsWith(repo + "-") ? release.tag_name.slice(repo.length + 1) : release.tag_name;
+        if (release.draft || release.prerelease || !valid(tag) || !newer(tag)) return;
+        show(tag);
+        try { localStorage.setItem(key, JSON.stringify({tag, at: Date.now()})); } catch {}
       }).catch(() => {});
   }
 })();

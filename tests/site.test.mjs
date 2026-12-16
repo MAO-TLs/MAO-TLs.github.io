@@ -25,6 +25,8 @@ test("release labels refresh safely and preserve fallback versions", async () =>
     return {text:label.textContent,calls};
   }
   assert.equal((await run({tag_name:"v1.1.2"})).text,"English translation · v1.2.1");
+  assert.equal((await run({tag_name:"fate-stay-night-v1.2.3"})).text,"English translation · v1.2.3");
+  assert.equal((await run({tag_name:"other-v1.2.3"})).text,"English translation · v1.2.1");
   for(const release of [{tag_name:"v1.0.0"},{tag_name:"v2.0.0",prerelease:true},{tag_name:"v2.0.0",draft:true},{tag_name:"<script>"}])
     assert.equal((await run(release)).text,"English translation · v1.2.1");
   assert.equal((await run(null,null,true)).text,"English translation · v1.2.1");
@@ -62,7 +64,7 @@ test("homepage is a chronological release grid with stable project routing", asy
   );
   assert.match(home, /<h2 id="releases-title">Releases<\/h2>/);
   assert.match(home, /CROSS†CHANNEL/);
-  assert.match(home, /data-release-repo="cross-channel">English translation · v2\.1\.0/);
+  assert.match(home, /data-release-repo="cross-channel">English translation · v2\.1\.1/);
   assert.match(home, /href="\/cross-channel\/"/);
   assert.doesNotMatch(home, /<dt>Version<\/dt>/);
   assert.match(home, /<dt>Includes<\/dt>\s*<dd>Main game \+ <em>FINAL COMPLETE<\/em> content<\/dd>/);
@@ -227,7 +229,7 @@ test("release facts use the same labels and stay attached to their action", asyn
       continue;
     }
     if (card.includes('release-card-albatross')) {
-      assert.match(card, /data-release-repo="albatross-koukairoku">English translation · v1\.0\.1/);
+      assert.match(card, /data-release-repo="albatross-koukairoku">English translation · v1\.0\.3/);
       assert.match(card, /src="\/albatross-box-art.png"/);
       assert.match(card, /13,128 Japanese\/English passages/);
       assert.match(card, /<dt>Includes<\/dt><dd>Main game<\/dd>/);
@@ -239,7 +241,7 @@ test("release facts use the same labels and stay attached to their action", asyn
       continue;
     }
     if (card.includes('release-card-saihate')) {
-      assert.match(card, /data-release-repo="saihate-no-ima">English translation · v1\.1\.11/);
+      assert.match(card, /data-release-repo="saihate-no-ima">English translation · v1\.1\.12/);
       assert.match(card, /src="\/saihate-box-art.png"/);
       assert.match(card, /46,618 Japanese\/English passages/);
       assert.match(card, /<dt>Runs on<\/dt><dd>Windows \+ Wine<\/dd>/);
@@ -267,7 +269,7 @@ test("Umineko release uses the standard release bar and supplied box art", async
   const card = home.match(/<article class="release-card release-card-umineko">[\s\S]*?<\/article>/)?.[0];
   assert.ok(card, "Umineko release must be present");
   assert.ok(home.indexOf('release-card-umineko') < home.indexOf('release-card-albatross'));
-  assert.match(card, /data-release-repo="umineko">English translation · v1\.0\.0<\/p>/);
+  assert.match(card, /data-release-repo="umineko">English translation · v1\.0\.1<\/p>/);
   assert.match(card, /<h3>UMINEKO NO NAKU KORO NI<\/h3>/);
   assert.match(card, /An all-new English translation of <em>Umineko no Naku Koro ni<\/em>, with complete translations of both the PC and PS3 scripts available to read online, alongside full audits of the earlier Witch Hunt, Umineko Project, and MangaGamer translations\./);
   for (const name of ['release-art', 'release-copy', 'bar-title', 'release-description', 'bar-action', 'release-facts']) {
@@ -302,7 +304,7 @@ test("BLACK SHEEP TOWN uses canonical routes and shared MAO header metrics", asy
     release,
     /rel="canonical" href="https:\/\/mao-tls\.github\.io\/black-sheep-town\/"/,
   );
-  assert.match(release, /Download complete release/);
+  assert.match(release, /Download English patch/);
   assert.match(release, /<span class="release-label">Status<\/span><strong class="release-status">Released<\/strong>/);
   assert.match(release, /<p class="eyebrow">Read online<\/p>/);
   assert.match(release, /<p class="eyebrow">Installation<\/p><h2>How to install the patch<\/h2>/);
@@ -408,7 +410,7 @@ test("BLACK SHEEP TOWN v1.3.0 is bound to the verified Steam-only release", asyn
   assert.deepEqual(siteManifest.punctuation_correction.refs, ["A4:r393", "A6:r329", "B4-1:r326", "E5:r174", "F4:r369", "G1:r60", "x1:r271", "X11:r585", "X3-3:r41", "X3-3:r101"]);
   assert.equal(siteManifest.punctuation_correction.only_ten_english_rows_changed, true);
   assert.equal(siteManifest.punctuation_correction.layout_and_page_controls_preserved, true);
-  assert.match(release, /<p class="compatibility">7\.1 MB · <a href="https:\/\/github\.com\/MAO-TLs\/black-sheep-town\/releases\/tag\/v1\.3\.0">Release notes<\/a> · Patch version v1\.3\.0 · Windows \+ Wine on macOS\/Linux · Python 3\.10\+ · Japanese Steam edition required · <a href="#install">Installation instructions<\/a><\/p>/);
+  assert.ok(release.includes("<p class=\"compatibility\">Japanese Steam edition required · Windows + Wine on macOS/Linux · Python 3.10+ · 7.1 MB · <a href=\"#install\">Installation instructions</a> · <a href=\"https://github.com/MAO-TLs/black-sheep-town/releases/tag/v1.3.0\">Release notes</a></p>"));
   assert.equal(siteManifest.status, "installer_static_verified_steam_release_site");
   assert.deepEqual(siteManifest.supported_builds, ["steam-build-13300478"]);
   assert.equal(siteManifest.archive.bytes, 7137509);

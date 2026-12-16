@@ -14,7 +14,8 @@ test("MUMBAImasa remains a hidden reader-only release", async () => {
   ]);
 
   assert.doesNotMatch(home, /mumbaimasa/i);
-  assert.match(release, /Patch in development/);
+  assert.match(release, /patch is still in development/);
+  assert.doesNotMatch(release, /aria-disabled="true"|href="#install"/);
   assert.match(release, /14,839/);
   assert.match(release, /<dt>Project Lead<\/dt><dd>MAO<\/dd>/);
   assert.match(release, /<dt>Translator<\/dt><dd>GPT-6 Astra<\/dd>/);
