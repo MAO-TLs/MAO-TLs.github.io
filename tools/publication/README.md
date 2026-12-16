@@ -1,6 +1,6 @@
 # MAO game pages · publication v2
 
-The catalog owns the visual rules in publication-v2.css. Each game pins a copy so a catalog deployment cannot silently change other sites. Place it after the theme CSS in static pages (including script and audit routes), the app layout in React exports, or the editorial navigation in browser games.
+The catalog owns the visual rules in `tools/publication/publication-v2.css` and `public/compact-nav.css`. The latter is also loaded directly by Releases and Our mission. The sync command combines both into each game’s `publication-v2.css`. Each game pins a copy so a catalog deployment cannot silently change other sites. Place it after the theme CSS in static pages (including script and audit routes), the app layout in React exports, or the editorial navigation in browser games.
 
 Run `node tools/publication/sync.mjs . ../sakura-no-uta ../white-album-2` from this repository with any list of clean game checkouts. It reports drift without writing. Append `--write` to refresh the enrolled copies and run the same check again. Regenerate any publication checksums and static outputs, then run the site tests. The catalog also hosts BLACK SHEEP TOWN and MUMBAImasa. Do not target the separate BLACK SHEEP TOWN patch repository.
 

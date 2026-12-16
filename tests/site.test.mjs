@@ -346,7 +346,7 @@ test("metadata and public assets use canonical site URLs", async () => {
 
   assert.match(home, /rel="canonical" href="https:\/\/mao-tls\.github\.io\/"/);
   assert.match(home, /property="og:url" content="https:\/\/mao-tls\.github\.io\/"/);
-  assert.match(home, /href="\/shelf\.css"/);
+  assert.match(home, /href="\/shelf\.css\?v=compact"/);
   for (const page of [home, mission, notFound]) {
     assert.match(
       page,
@@ -393,10 +393,19 @@ test("navigation and fallback page remain accessible", async () => {
   ]);
 
   assert.match(home, /class="skip-link" href="#releases"/);
-  assert.match(home, /<nav class="outside" aria-label="Primary navigation">/);
+  const header = html => html.match(/<header class="catalog-header">[\s\S]*?<\/header>/)[0].replace(' aria-current="page"', '');
+  assert.equal(header(home), header(mission));
+  for (const page of [home, mission]) {
+    assert.match(page, /href="\/compact-nav.css"/);
+    assert.match(page, /<nav class="nav shell" aria-label="Primary navigation">/);
+  }
+  const shared = await read("public/compact-nav.css");
+  for (const game of ["black-sheep-town", "mumbaimasa"]) {
+    assert.ok((await read("public/" + game + "/publication-v2.css")).endsWith(shared));
+  }
   assert.match(
     home,
-    /href="\/" aria-label="MAO Translations home" aria-current="page">MAO Translations<\/a>[\s\S]*href="\/mission\/">Our mission<\/a>[\s\S]*href="https:\/\/github\.com\/MAO-TLs">GitHub<\/a>/,
+    /href="\/" aria-label="MAO Translations home">MAO Translations<\/a>[\s\S]*href="\/" aria-current="page">Releases<\/a>[\s\S]*href="\/mission\/">Our mission<\/a>[\s\S]*href="https:\/\/github\.com\/MAO-TLs">GitHub<\/a>/,
   );
   assert.match(
     mission,

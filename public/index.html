@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#0f1c29" />
     <link rel="canonical" href="https://mao-tls.github.io/" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
-    <link rel="stylesheet" href="/shelf.css" />
+    <link rel="stylesheet" href="/shelf.css?v=compact" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MAO Translations" />
     <meta property="og:title" content="MAO Translations — Releases" />
@@ -26,16 +26,21 @@
       content="Download MAO’s English releases, installation guides, and bilingual scripts."
     />
     <title>MAO Translations — Releases</title>
-  <link rel="stylesheet" href="wordmark.css?v=20261030" />
+    <link rel="stylesheet" href="wordmark.css?v=20261030" />
+    <link rel="stylesheet" href="/compact-nav.css" />
 </head>
   <body>
     <a class="skip-link" href="#releases">Skip to releases</a>
 
-    <header>
-      <div class="wrap mast">
-        <a class="wordmark" href="/" aria-label="MAO Translations home" aria-current="page">MAO Translations</a>
-        <nav class="outside" aria-label="Primary navigation"><a href="/mission/">Our mission</a><a href="https://github.com/MAO-TLs">GitHub</a></nav>
-      </div>
+    <header class="catalog-header">
+      <nav class="nav shell" aria-label="Primary navigation">
+        <a class="wordmark" href="/" aria-label="MAO Translations home">MAO Translations</a>
+        <div class="nav-links">
+          <a href="/" aria-current="page">Releases</a>
+          <a href="/mission/">Our mission</a>
+          <a href="https://github.com/MAO-TLs">GitHub</a>
+        </div>
+      </nav>
     </header>
     <main>
       <aside class="banner" aria-label="Latest release">

@@ -11,13 +11,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #4c
 h1,h2,p,dl,dd,figure,blockquote{margin:0}
 svg{width:17px;height:17px;flex:none}
 .wrap,.footer-note{width:min(1180px,calc(100% - 80px));margin-inline:auto}
-header{background:var(--nav);color:white;border-bottom:1px solid #ffffff22}
-.mast,.outside,.controls,.find,.toolbar,.links,.links a{display:flex;align-items:center}
-.mast{justify-content:space-between;min-height:72px;font-size:.875rem;font-weight:600}
-.wordmark,.outside{flex:1;white-space:nowrap}
-.wordmark{text-transform:uppercase;font-weight:800;letter-spacing:.14em}
-.outside{gap:25px;justify-content:end;color:#e6ebef}
-.outside a:hover{color:var(--gold)}
+.controls,.find,.toolbar,.links,.links a{display:flex;align-items:center}
 .banner{--art:url("/fuyuki.webp");background:linear-gradient(90deg,#081626ee 0%,#0b1b30ce 30%,#0d1b3133 70%,transparent),var(--art) center 50%/cover;color:#fff;background-color:var(--nav)}
 .banner .wrap{padding-block:36px 39px}
 .kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--gold)}
@@ -75,16 +69,12 @@ footer p+p{margin-top:10px}
 .footer-tripcode>*{white-space:nowrap}
 @media(max-width:1150px){
  .shelf{grid-template-columns:repeat(5,minmax(0,1fr))}
- .mast{min-height:68px}
 }
 @media(max-width:930px){
  .wrap,.footer-note{width:calc(100% - 40px)}
- .outside{gap:14px}
  .shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:800px){
- .mast{flex-wrap:wrap;padding:15px 0;row-gap:12px}
- .outside,.wordmark{flex:none}
  .controls{gap:10px}
  .find input{font-size:1rem;width:128px}
  .toolbar{margin:24px 0 20px}
@@ -101,9 +91,6 @@ footer p+p{margin-top:10px}
 }
 @media(max-width:550px){
  .wrap,.footer-note{width:calc(100% - 32px)}
- .mast{font-size:.8125rem}
- .wordmark{font-size:clamp(.73rem,3.45vw,.875rem);letter-spacing:.09em}
- .outside{gap:12px}
  .controls{width:100%}
  .find{min-width:0;flex:1;padding-inline:10px;gap:6px}
  .find input{width:100%}
@@ -114,8 +101,6 @@ footer p+p{margin-top:10px}
  .catalog{padding-bottom:30px}
 }
 @media(max-width:369px){
- .outside{font-size:.75rem;gap:9px}
- .mast{font-size:.75rem}
  .sub{font-size:.75rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
