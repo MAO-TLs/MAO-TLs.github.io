@@ -174,10 +174,19 @@ test("homepage is a chronological release grid with stable project routing", asy
 test("release facts use the same labels and stay attached to their action", async () => {
   const [home, css] = await Promise.all([read("public/index.html"), read("public/styles.css")]);
   const cards = [...home.matchAll(/<article class="release-card\b[\s\S]*?<\/article>/g)];
-  assert.equal(cards.length, 13);
+  assert.equal(cards.length, 14);
   assert.deepEqual(cards.slice(0, 4).map(([html]) => html.match(/release-card-([a-z-]+)/)[1]),
-    ['toki', 'sakura', 'kagetsu-tohya', 'mahoyo']);
+    ['fha', 'toki', 'sakura', 'kagetsu-tohya']);
   for (const [card] of cards) {
+    if (card.includes('release-card-fha')) {
+      assert.deepEqual([...card.matchAll(/<dt>(.*?)<\/dt>/g)].map(m=>m[1]), ['Includes', 'Online script', 'Runs on']);
+      assert.ok(card.includes('data-release-repo="fate-hollow-ataraxia">English translation · v1.0.0'));
+      assert.ok(card.includes('45,126 Japanese/English lines'));
+      assert.ok(card.includes('href="/fate-hollow-ataraxia/"'));
+      assert.ok(card.includes('src="/fate-hollow-ataraxia-cover.png"'));
+      await read('public/fate-hollow-ataraxia-cover.png');
+      continue;
+    }
     if (card.includes('release-card-kagetsu-tohya')) {
       assert.match(card, /English translation · v1\.0\.0<\/p>/);
       assert.deepEqual([...card.matchAll(/<dt>(.*?)<\/dt>/g)].map(m => m[1]), ['Includes', 'Online script', 'Runs on']);
