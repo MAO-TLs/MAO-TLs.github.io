@@ -72,7 +72,7 @@ test("all releases have a single static project link, cover, edition and fallbac
     ["mahoyo","MAHOUTSUKAI NO YORU","v1.0.2","/mahoyo-box-art.png","English patch"],
     ["oretsuba","ORETACHI NI TSUBASA WA NAI","v1.3.5","/oretsuba-box-art.png","English patch"],
     ["saihate-no-ima","SAIHATE NO IMA","v1.1.12","/saihate-box-art.png","English patch"],
-    ["sakura-no-toki","SAKURA NO TOKI","v1.0.1","/sakura-no-toki-box-art.png","English patch"],
+    ["sakura-no-toki","SAKURA NO TOKI","v1.0.2","/sakura-no-toki-box-art.png","English patch"],
     ["sakura-no-uta","SAKURA NO UTA","v1.2.1","/sakura-no-uta-box-art.webp","English patch"],
     ["tsukihime","TSUKIHIME","v2.0.0","/tsukihime-cover.png","Browser edition"],
     ["umineko","UMINEKO NO NAKU KORO NI","v1.0.1","/umineko-box-art.png","English patch"],
