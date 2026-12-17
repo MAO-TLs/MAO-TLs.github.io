@@ -7,7 +7,7 @@ test('Sakura links to its independent project without shadowing its Pages site',
   assert.match(home,/href="\/sakura-no-uta\/"/);
   const card=home.match(/<a class="tile" href="\/sakura-no-uta\/"[\s\S]*?<\/a>/)?.[0];
   assert.ok(card);
-  assert.match(card,/data-release-repo="sakura-no-uta">v1\.2\.1<\/span>/);
+  assert.match(card,/data-release-repo="sakura-no-uta">v1\.2\.2<\/span>/);
   assert.ok(existsSync(new URL('../public/sakura-no-uta-box-art.webp',import.meta.url)));
   assert.equal(existsSync(new URL('../public/sakura-no-uta',import.meta.url)),false,
     'Sakura now belongs to MAO-TLs/sakura-no-uta; do not republish a stale homepage copy');
