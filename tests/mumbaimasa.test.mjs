@@ -19,7 +19,7 @@ test("MUMBAImasa remains a hidden reader-only release", async () => {
   assert.match(release, /14,839/);
   assert.match(release, /<dt>Project Lead<\/dt><dd>MAO<\/dd>/);
   assert.match(release, /<dt>Translator<\/dt><dd>GPT-6 Astra<\/dd>/);
-  assert.match(release, /<dt>Special Thanks<\/dt><dd>gambs<\/dd>/);
+  assert.match(release, /<dt>Special Thanks<\/dt><dd>The People<\/dd>/);
   assert.match(reader, /Search Hinglish or 日本語/);
   assert.doesNotMatch(reader, /Search English/i);
 });

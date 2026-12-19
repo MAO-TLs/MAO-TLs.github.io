@@ -123,11 +123,10 @@ test("centered introduction precedes the collapsed Testimonials and retains attr
   assert.match(home, /professional translator\s*of <em>Ascendance of a Bookworm<\/em> and\s*<em>Lazy Dungeon Master<\/em>/);
   assert.match(home, /on MAO’s English\s*translation of <em>BLACK SHEEP TOWN<\/em>/);
   assert.equal((home.match(/on\s+MAO’s English\s+translation of/g) ?? []).length, 11);
-  assert.match(home, /Far superior to the existing Todokanai TL… the definitive way/);
-  assert.match(home, /href="https:\/\/www\.reddit\.com\/user\/gambs\/"/);
-  assert.match(home, /<strong>gambs<\/strong>/);
-  assert.match(home, /r\/visualnovels head moderator,\s*JLPT N1 \+ Kanken 2/);
-  assert.match(home, /on MAO’s English translation of\s*<em>WHITE ALBUM 2<\/em>/);
+  assert.match(home, /Thank you for translating this masterpiece, I am very excited\s+to finally be able to read this work\./);
+  assert.match(home, /href="https:\/\/github.com\/MAO-TLs\/cross-channel\/issues\/8"\s*><strong>Degensanity<\/strong><\/a>, GitHub, on MAO’s English\s+translation of <em>CROSS†CHANNEL<\/em>/);
+  assert.doesNotMatch(home, /Far superior to the existing Todokanai TL/);
+  assert.match(home, /on\s+MAO’s English translation of\s*<em>WHITE ALBUM 2<\/em>/);
   assert.match(home, /The original works and all associated trademarks\s*belong to their respective owners\./);
 });
 
@@ -149,6 +148,7 @@ test("BLACK SHEEP TOWN uses canonical routes and shared MAO header metrics", asy
     );
     assert.doesNotMatch(page, /class="nav-links"[^>]*>[\s\S]*?>Install<\/a>/);
   }
+  assert.match(release, /<dt>Special Thanks<\/dt><dd>The People<\/dd>/);
   assert.match(
     release,
     /rel="canonical" href="https:\/\/mao-tls\.github\.io\/black-sheep-town\/"/,
