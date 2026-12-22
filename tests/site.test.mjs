@@ -7,7 +7,7 @@ test("homepage footer identifies the current and former 4chan tripcodes", async 
   const html = await read("public/index.html");
   assert.match(html, /<footer>[\s\S]*<p class="footer-tripcode">4chan · <strong>MAO-TLs !!mvGN4FlTteu<\/strong> <span>\(formerly !!y4htn59qE5G\)<\/span><\/p>[\s\S]*<\/footer>/);
   assert.doesNotMatch(html.split('<footer>')[0], /mvGN4FlTteu|y4htn59qE5G/);
-  assert.match(html, /<p class="footer-email"><a href="mailto:mao-tls@proton\.me">mao-tls@proton\.me<\/a><\/p>\s*<p class="footer-tripcode">/);
+  assert.match(html, /<p class="footer-email"><a href="mailto:maotranslations@gmail\.com">maotranslations@gmail\.com<\/a><\/p>\s*<p class="footer-tripcode">/);
 });
 
 test("release labels refresh safely and preserve fallback versions", async () => {
