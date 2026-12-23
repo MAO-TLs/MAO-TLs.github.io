@@ -52,12 +52,12 @@ test("latest release is above the alphabetical shelf without prototype controls"
   assert.match(home, /type="search" placeholder="Find a title" aria-label="Find a title"/);
   assert.match(home, /Releases A–Z <span id="count" aria-live="polite">14/);
   const css = await read("public/shelf.css");
-  assert.match(css, /url\("\/wa2-winter-night\.webp"\)/);
+  assert.match(css, /url\("\/wa2-strasbourg\.webp"\)/);
   assert.match(css, /grid-template-columns:repeat\(7,/);
   assert.match(css, /@media\(max-width:550px\)[\s\S]*grid-template-columns:repeat\(2,/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /\.skip-link:focus/);
-  assert.equal((await readFile(new URL("../public/wa2-winter-night.webp", import.meta.url))).toString("ascii",8,12), "WEBP");
+  assert.equal((await readFile(new URL("../public/wa2-strasbourg.webp", import.meta.url))).toString("ascii",8,12), "WEBP");
 });
 
 test("all releases have a single static project link, cover, edition and fallback version", async () => {
@@ -346,7 +346,7 @@ test("metadata and public assets use canonical site URLs", async () => {
 
   assert.match(home, /rel="canonical" href="https:\/\/mao-tls\.github\.io\/"/);
   assert.match(home, /property="og:url" content="https:\/\/mao-tls\.github\.io\/"/);
-  assert.match(home, /href="\/shelf\.css\?v=wa2-300"/);
+  assert.match(home, /href="\/shelf\.css\?v=wa2-strasbourg"/);
   for (const page of [home, mission, notFound]) {
     assert.match(
       page,
