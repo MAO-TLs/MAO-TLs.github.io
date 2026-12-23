@@ -13,6 +13,13 @@ svg{width:17px;height:17px;flex:none}
 .wrap,.footer-note{width:min(1180px,calc(100% - 80px));margin-inline:auto}
 .controls,.find,.toolbar,.links,.links a{display:flex;align-items:center}
 .banner{--art:url("/wa2-winter-night.webp");background:linear-gradient(90deg,#081626ee 0%,#0b1b30ce 30%,#0d1b3133 70%,transparent),var(--art) center 50%/cover;color:#fff;background-color:var(--nav)}
+@media(min-width:900px){
+ .banner{position:relative;isolation:isolate;background:#081626}
+ .banner::before{content:"";position:absolute;inset:0 max(0px,50% - 760px) 0 auto;width:min(100%,810px);z-index:-1;background:var(--art) center/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 56%)}
+}
+@media(min-width:1520px){
+ .banner::before{mask-image:linear-gradient(90deg,transparent,#000 56%,#000 90%,transparent)}
+}
 .banner .wrap{padding-block:36px 39px}
 .kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--gold)}
 .kicker [aria-hidden]{padding:0 5px}

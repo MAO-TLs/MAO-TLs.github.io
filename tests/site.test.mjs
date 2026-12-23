@@ -346,7 +346,7 @@ test("metadata and public assets use canonical site URLs", async () => {
 
   assert.match(home, /rel="canonical" href="https:\/\/mao-tls\.github\.io\/"/);
   assert.match(home, /property="og:url" content="https:\/\/mao-tls\.github\.io\/"/);
-  assert.match(home, /href="\/shelf\.css\?v=compact"/);
+  assert.match(home, /href="\/shelf\.css\?v=wa2-300"/);
   for (const page of [home, mission, notFound]) {
     assert.match(
       page,
