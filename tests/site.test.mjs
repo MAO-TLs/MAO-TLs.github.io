@@ -44,20 +44,20 @@ test("latest release is above the alphabetical shelf without prototype controls"
   assert.match(home, /<title>MAO Translations — Releases<\/title>/);
   assert.doesNotMatch(home, /noindex|data-intro|Statement preview|Spotlight|>Script<|>Index<|>Newest<|release-layout\.js|release-bars\.css/);
   const banner = home.split('id="releases"')[0];
-  assert.match(banner, /Latest release .*data-release-repo="fate-hollow-ataraxia">v1\.0\.0/);
-  assert.match(banner, /href="\/fate-hollow-ataraxia\/">FATE\/HOLLOW ATARAXIA/);
-  assert.match(banner, /href="\/fate-hollow-ataraxia\/">Downloads &amp; instructions/);
+  assert.match(banner, /Latest release .*data-release-repo="white-album-2">v3\.0\.0/);
+  assert.match(banner, /href="\/white-album-2\/">WHITE ALBUM 2/);
+  assert.match(banner, /href="\/white-album-2\/">Downloads &amp; instructions/);
   assert.match(home, /src="\/release-versions\.js\?v=shelf" defer/);
   assert.match(home, /src="\/shelf\.js" defer/);
   assert.match(home, /type="search" placeholder="Find a title" aria-label="Find a title"/);
   assert.match(home, /Releases A–Z <span id="count" aria-live="polite">14/);
   const css = await read("public/shelf.css");
-  assert.match(css, /url\("\/fuyuki\.webp"\)/);
+  assert.match(css, /url\("\/wa2-winter-night\.webp"\)/);
   assert.match(css, /grid-template-columns:repeat\(7,/);
   assert.match(css, /@media\(max-width:550px\)[\s\S]*grid-template-columns:repeat\(2,/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /\.skip-link:focus/);
-  assert.equal((await readFile(new URL("../public/fuyuki.webp", import.meta.url))).toString("ascii",8,12), "WEBP");
+  assert.equal((await readFile(new URL("../public/wa2-winter-night.webp", import.meta.url))).toString("ascii",8,12), "WEBP");
 });
 
 test("all releases have a single static project link, cover, edition and fallback version", async () => {
@@ -76,7 +76,7 @@ test("all releases have a single static project link, cover, edition and fallbac
     ["sakura-no-uta","SAKURA NO UTA","v1.2.2","/sakura-no-uta-box-art.webp","English patch"],
     ["tsukihime","TSUKIHIME","v2.0.0","/tsukihime-cover.png","Browser edition"],
     ["umineko","UMINEKO NO NAKU KORO NI","v1.0.1","/umineko-box-art.png","English patch"],
-    ["white-album-2","WHITE ALBUM 2","v2.1.0","/white-album-2-cover.png","English patch"],
+    ["white-album-2","WHITE ALBUM 2","v3.0.0","/white-album-2-cover.png","English patch"],
   ];
   const tiles = home.match(/<a class="tile"[^>]*>[\s\S]*?<\/a>/g);
   assert.equal(tiles.length, expected.length);

@@ -12,7 +12,7 @@ h1,h2,p,dl,dd,figure,blockquote{margin:0}
 svg{width:17px;height:17px;flex:none}
 .wrap,.footer-note{width:min(1180px,calc(100% - 80px));margin-inline:auto}
 .controls,.find,.toolbar,.links,.links a{display:flex;align-items:center}
-.banner{--art:url("/fuyuki.webp");background:linear-gradient(90deg,#081626ee 0%,#0b1b30ce 30%,#0d1b3133 70%,transparent),var(--art) center 50%/cover;color:#fff;background-color:var(--nav)}
+.banner{--art:url("/wa2-winter-night.webp");background:linear-gradient(90deg,#081626ee 0%,#0b1b30ce 30%,#0d1b3133 70%,transparent),var(--art) center 50%/cover;color:#fff;background-color:var(--nav)}
 .banner .wrap{padding-block:36px 39px}
 .kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--gold)}
 .kicker [aria-hidden]{padding:0 5px}
