@@ -70,7 +70,7 @@ test("all releases have a single static project link, cover, edition and fallbac
     ["fate-stay-night","FATE/STAY NIGHT","v1.3.2","/fate-stay-night-cover.png","English patch"],
     ["kagetsu-tohya","KAGETSU TOHYA","v1.0.0","/kagetsu-box-art.webp","Browser edition"],
     ["mahoyo","MAHOUTSUKAI NO YORU","v1.0.2","/mahoyo-box-art.png","English patch"],
-    ["oretsuba","ORETACHI NI TSUBASA WA NAI","v1.3.5","/oretsuba-box-art.png","English patch"],
+    ["oretsuba","ORETACHI NI TSUBASA WA NAI","v1.3.6","/oretsuba-box-art.png","English patch"],
     ["saihate-no-ima","SAIHATE NO IMA","v1.1.12","/saihate-box-art.png","English patch"],
     ["sakura-no-toki","SAKURA NO TOKI","v1.0.4","/sakura-no-toki-box-art.png","English patch"],
     ["sakura-no-uta","SAKURA NO UTA","v1.2.2","/sakura-no-uta-box-art.webp","English patch"],
