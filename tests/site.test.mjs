@@ -44,20 +44,20 @@ test("latest release is above the alphabetical shelf without prototype controls"
   assert.match(home, /<title>MAO Translations — Releases<\/title>/);
   assert.doesNotMatch(home, /noindex|data-intro|Statement preview|Spotlight|>Script<|>Index<|>Newest<|release-layout\.js|release-bars\.css/);
   const banner = home.split('id="releases"')[0];
-  assert.match(banner, /Latest release .*data-release-repo="white-album-2">v3\.0\.0/);
-  assert.match(banner, /href="\/white-album-2\/">WHITE ALBUM 2/);
-  assert.match(banner, /href="\/white-album-2\/">Downloads &amp; instructions/);
+  assert.match(banner, /Latest release .*data-release-repo="rance-x">v1\.0\.0/);
+  assert.match(banner, /href="\/rance-x\/">RANCE X/);
+  assert.match(banner, /href="\/rance-x\/">Downloads &amp; instructions/);
   assert.match(home, /src="\/release-versions\.js\?v=shelf" defer/);
   assert.match(home, /src="\/shelf\.js" defer/);
   assert.match(home, /type="search" placeholder="Find a title" aria-label="Find a title"/);
-  assert.match(home, /Releases A–Z <span id="count" aria-live="polite">14/);
+  assert.match(home, /Releases A–Z <span id="count" aria-live="polite">15/);
   const css = await read("public/shelf.css");
-  assert.match(css, /url\("\/wa2-strasbourg\.webp"\)/);
+  assert.match(css, /url\("\/rance-x-v1\.webp"\)/);
   assert.match(css, /grid-template-columns:repeat\(7,/);
   assert.match(css, /@media\(max-width:550px\)[\s\S]*grid-template-columns:repeat\(2,/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /\.skip-link:focus/);
-  assert.equal((await readFile(new URL("../public/wa2-strasbourg.webp", import.meta.url))).toString("ascii",8,12), "WEBP");
+  assert.equal((await readFile(new URL("../public/rance-x-v1.webp", import.meta.url))).toString("ascii",8,12), "WEBP");
 });
 
 test("all releases have a single static project link, cover, edition and fallback version", async () => {
@@ -71,6 +71,7 @@ test("all releases have a single static project link, cover, edition and fallbac
     ["kagetsu-tohya","KAGETSU TOHYA","v1.0.0","/kagetsu-box-art.webp","Browser edition"],
     ["mahoyo","MAHOUTSUKAI NO YORU","v1.0.2","/mahoyo-box-art.png","English patch"],
     ["oretsuba","ORETACHI NI TSUBASA WA NAI","v1.3.6","/oretsuba-box-art.png","English patch"],
+    ["rance-x","RANCE X","v1.0.0","/rance-x-box-art.png","English patch"],
     ["saihate-no-ima","SAIHATE NO IMA","v1.1.12","/saihate-box-art.png","English patch"],
     ["sakura-no-toki","SAKURA NO TOKI","v1.0.6","/sakura-no-toki-box-art.png","English patch"],
     ["sakura-no-uta","SAKURA NO UTA","v1.2.2","/sakura-no-uta-box-art.webp","English patch"],
@@ -346,7 +347,7 @@ test("metadata and public assets use canonical site URLs", async () => {
 
   assert.match(home, /rel="canonical" href="https:\/\/mao-tls\.github\.io\/"/);
   assert.match(home, /property="og:url" content="https:\/\/mao-tls\.github\.io\/"/);
-  assert.match(home, /href="\/shelf\.css\?v=wa2-strasbourg"/);
+  assert.match(home, /href="\/shelf\.css\?v=rance-x-v1"/);
   for (const page of [home, mission, notFound]) {
     assert.match(
       page,
