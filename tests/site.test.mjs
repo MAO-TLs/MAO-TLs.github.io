@@ -66,7 +66,7 @@ test("all releases have a single static project link, cover, edition and fallbac
     ["albatross-koukairoku","ALBATROSS KOUKAIROKU","v1.0.3","/albatross-box-art.png","English patch"],
     ["black-sheep-town","BLACK SHEEP TOWN","v1.3.0","/bst-cover.png","English patch"],
     ["cross-channel","CROSS†CHANNEL","v2.1.1","/cross-channel-cover.png","English patch"],
-    ["fate-hollow-ataraxia","FATE/HOLLOW ATARAXIA","v1.0.0","/fate-hollow-ataraxia-cover.png","English patch"],
+    ["fate-hollow-ataraxia","FATE/HOLLOW ATARAXIA","v1.0.1","/fate-hollow-ataraxia-cover.png","English patch"],
     ["fate-stay-night","FATE/STAY NIGHT","v1.3.2","/fate-stay-night-cover.png","English patch"],
     ["kagetsu-tohya","KAGETSU TOHYA","v1.0.0","/kagetsu-box-art.webp","Browser edition"],
     ["mahoyo","MAHOUTSUKAI NO YORU","v1.0.2","/mahoyo-box-art.png","English patch"],
